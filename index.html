@@ -62,25 +62,31 @@
       <div class="floor" aria-hidden="true"></div>
       <div class="folder-back" aria-hidden="true"><i class="tab"></i></div>
 
-      <!-- 三张可交互的纸：左=我的项目 / 中=今日小签 / 右=校园跑业务 -->
+      <!-- 三张可交互的纸：左=我的项目（两张票券直达项目页）/ 中=今日小签 / 右=校园跑业务（整张可点，直达介绍页） -->
       <div class="sheets">
-        <button class="sheet s1" type="button" data-cat="works" aria-label="我的项目 · Projects">
+        <div class="sheet s1" role="group" aria-label="我的项目：点票券直达项目页">
           <span class="sheet-lift">
             <span class="sheet-float">
-              <span class="sheet-in paper">
+              <span class="sheet-in paper proj-paper">
                 <span class="row"><b>PROJECTS</b><span>01</span></span>
-                <span class="sheet-art">
-                  <i class="art-block art-blue"></i>
-                  <i class="art-block art-ink"></i>
-                </span>
-                <span class="bar w80"></span>
-                <span class="bar w60"></span>
-                <span class="bar w70"></span>
+                <a class="proj-ticket proj-ticket-card" href="projects/xingyun-file.html" aria-label="打开星云校园卡在线体验">
+                  <span class="pt-art" aria-hidden="true">
+                    <svg viewBox="0 0 40 28"><rect x="2" y="3" width="36" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="7" y="9" width="8" height="6" rx="1.6" fill="currentColor"/><path d="M24 9c2.6 2.2 2.6 4.8 0 7M28.5 6.6c4 3.4 4 8.6 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="pt-txt"><b>星云校园卡</b><i>在线体验 <em>↗</em></i></span>
+                </a>
+                <a class="proj-ticket proj-ticket-boost" href="projects/gameboost.html" aria-label="打开 TTTLs 战前优化项目页">
+                  <span class="pt-art" aria-hidden="true">
+                    <svg viewBox="0 0 40 28"><path d="M6 22a14 14 0 1 1 28 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".25"/><path d="M20 22a14 14 0 0 1 10-13.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 15l6-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="15" r="2.3" fill="currentColor"/></svg>
+                  </span>
+                  <span class="pt-txt"><b>TTTLs 战前优化</b><i>清场开黑 <em>↗</em></i></span>
+                </a>
+                <span class="proj-hint">点一下 · 直达项目页</span>
               </span>
-              <span class="cap"><b>我的项目</b><i>Projects</i></span>
+              <span class="cap"><b>我的项目</b><i>点开即达</i></span>
             </span>
           </span>
-        </button>
+        </div>
 
         <button class="sheet s2" type="button" data-cat="signs" aria-label="今日小签 · Daily Signs">
           <span class="sheet-lift">
@@ -97,23 +103,33 @@
           </span>
         </button>
 
-        <button class="sheet s3" type="button" data-cat="ad" aria-label="校园跑业务 · Side Quest">
+        <a class="sheet s3" href="projects/campus-run.html" aria-label="校园跑业务：打开业务介绍页">
           <span class="sheet-lift">
             <span class="sheet-float">
-              <span class="sheet-in paper">
+              <span class="sheet-in paper quest-paper">
                 <span class="row"><b>SIDE QUEST</b><span>03</span></span>
-                <span class="sheet-art">
-                  <i class="art-pill"></i>
-                  <i class="art-run"></i>
+                <span class="quest-art" aria-hidden="true">
+                  <svg viewBox="0 0 132 62" fill="none">
+                    <path d="M8 44 C 24 16 46 54 66 32 S 100 12 120 24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 8.5" opacity=".85"/>
+                    <circle cx="8" cy="44" r="4.6" fill="currentColor"/>
+                    <circle cx="8" cy="44" r="8" stroke="currentColor" stroke-width="1.6" opacity=".3"/>
+                    <g transform="translate(108 6)">
+                      <path d="M0 0v22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                      <path d="M0 1h16l-4.5 5.5L16 12H0z" fill="#ffda37" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    </g>
+                    <g transform="translate(42 35)">
+                      <rect width="46" height="20" rx="10" fill="#ffda37" stroke="currentColor" stroke-width="1.6"/>
+                      <text x="23" y="14.4" text-anchor="middle" font-size="10.5" font-weight="800" fill="#191a1c">2 km</text>
+                    </g>
+                  </svg>
                 </span>
-                <span class="bar w80"></span>
-                <span class="bar w66"></span>
-                <span class="bar w74"></span>
+                <span class="quest-tags"><i>省时</i><i>省心</i><i>稳定</i></span>
+                <span class="quest-cta">点开看看 <em aria-hidden="true">→</em></span>
               </span>
               <span class="cap"><b>校园跑业务</b><i>Side Quest</i></span>
             </span>
           </span>
-        </button>
+        </a>
       </div>
 
       <div class="folder-front" aria-hidden="true">
