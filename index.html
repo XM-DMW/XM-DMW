@@ -163,17 +163,17 @@
 <!-- ============================== DAILY SIGNS（提前，翻开卡片） ============================== -->
 <section class="section signs-section" id="signs">
   <div class="signs-head">
-    <div>
-      <p class="sec-kicker reveal">DAILY SIGNS</p>
-      <h2 class="sec-title reveal">今日小签</h2>
-      <p class="sec-sub reveal">点一下翻开 —— 不只有节气，还有一点点鸡汤。</p>
-    </div>
-    <button class="shuffle-btn reveal" id="shuffleSigns" type="button">换一批 ↻</button>
+    <p class="sec-kicker reveal">DAILY SIGNS</p>
+    <h2 class="sec-title reveal">今日小签</h2>
+    <p class="sec-sub reveal">点一下翻开 —— 不只有节气，还有一点点鸡汤。</p>
   </div>
 
   <div class="flip-deck" id="signDeck" aria-live="polite"></div>
   <noscript><p class="sign-status">需要启用 JavaScript 才能翻开小签。</p></noscript>
-  <p class="sign-status" id="signStatus" aria-live="polite">共 3 张 · 点一张翻开 ✦</p>
+  <div class="signs-foot">
+    <p class="sign-status" id="signStatus" aria-live="polite">共 3 张 · 点一张翻开 ✦</p>
+    <button class="shuffle-btn reveal" id="shuffleSigns" type="button">换一批 ↻</button>
+  </div>
 </section>
 
 <!-- ============================== ABOUT ============================== -->
@@ -205,12 +205,14 @@
   <p class="sec-sub reveal">两个最近在做的项目 —— 课程项目 &amp; 自用小工具。</p>
 
   <div class="works-grid">
-    <article class="tilt work reveal">
+    <a class="tilt work reveal work-link" href="projects/xingyun.html" aria-label="打开项目页：星云校园卡管理系统">
       <img src="assets/project-01.svg" alt="星云校园卡管理系统 —— Web 界面版 + C 语言核心版，修复启动批处理与文档排版">
-    </article>
-    <article class="tilt work reveal">
+      <span class="work-hint" aria-hidden="true">打开项目页 ↗</span>
+    </a>
+    <a class="tilt work reveal work-link" href="projects/gameboost.html" aria-label="打开项目页：TTTLs 战前优化">
       <img src="assets/project-02.svg" alt="TTTLs 战前优化（TTTLs GAMEBOOST v2.0.2）—— Windows 游戏前清场与监控小工具">
-    </article>
+      <span class="work-hint" aria-hidden="true">打开项目页 ↗</span>
+    </a>
   </div>
 </section>
 
@@ -255,8 +257,8 @@
   <section class="col-panel" data-panel="works">
     <p class="col-lead">两个最近在做的项目 —— 课程项目 &amp; 自用小工具。</p>
     <div class="col-grid two">
-      <figure><img src="assets/project-01.svg" alt="星云校园卡管理系统"><figcaption>星云校园卡管理系统 · 课程项目</figcaption></figure>
-      <figure><img src="assets/project-02.svg" alt="TTTLs 战前优化"><figcaption>TTTLs 战前优化 · TTTLs GAMEBOOST v2.0.2</figcaption></figure>
+      <figure><a href="projects/xingyun.html"><img src="assets/project-01.svg" alt="星云校园卡管理系统"></a><figcaption><a href="projects/xingyun.html">星云校园卡管理系统 · 课程项目 → 点开</a></figcaption></figure>
+      <figure><a href="projects/gameboost.html"><img src="assets/project-02.svg" alt="TTTLs 战前优化"></a><figcaption><a href="projects/gameboost.html">TTTLs 战前优化 · TTTLs GAMEBOOST v2.0.2 → 点开</a></figcaption></figure>
     </div>
   </section>
 
