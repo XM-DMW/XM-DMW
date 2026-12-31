@@ -3,18 +3,8 @@
    浅色：纸白/墨黑/电光蓝/黄；深色：墨黑/暖白/亮蓝
    ============================================================ */
 
-@font-face {
-  font-family: 'DM Sans';
-  src: url('assets/fonts/dm-sans.woff2') format('woff2');
-  font-weight: 100 1000;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Caveat';
-  src: url('assets/fonts/caveat-700-subset.ttf') format('truetype');
-  font-weight: 700;
-  font-display: swap;
-}
+/* 字体由 main.js 从 assets/fonts/fonts-b64.json 动态注册（FontFace API）。
+   仓库里只有 base64 字体包，没有二进制字体文件，避免 404。 */
 
 :root {
   --paper: #faf9f6;
