@@ -205,8 +205,9 @@ button { font: inherit; color: inherit; }
 
 .sheet-in {
   flex: 1 1 auto; min-height: 0; width: 100%; overflow: hidden;
-  border-radius: 5% 5% 0 0; box-shadow: 0 .6% 1.8% rgba(18, 22, 37, .22);
+  border-radius: 22px 22px 0 0; box-shadow: 0 .6% 1.8% rgba(18, 22, 37, .22);
   display: flex; flex-direction: column;
+  transition: box-shadow .4s ease;
 }
 .sheet-in.paper { background: var(--card); color: var(--ink); padding: 8% 9% 6%; gap: 4.4%; }
 .sheet-in .row { display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: clamp(7px, 1.05vw, 10px); font-weight: 700; letter-spacing: .14em; color: var(--hint); }
@@ -233,10 +234,13 @@ button { font: inherit; color: inherit; }
 .cap {
   height: 16%; min-height: 24px; flex: none;
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  padding: 0 7%; background: #ffffff; color: #191a1c;
-  border-radius: 0 0 5% 5%; box-shadow: 0 1.4% 2.6% rgba(18, 22, 37, .28);
+  padding: 0 8%; background: #ffffff; color: #191a1c;
+  border-radius: 0 0 22px 22px; box-shadow: 0 1.4% 2.6% rgba(18, 22, 37, .28);
   font-weight: 800; font-size: clamp(8px, 1.12vw, 12px); letter-spacing: .02em; white-space: nowrap;
+  transition: box-shadow .4s ease;
 }
+.sheet:hover .sheet-in { box-shadow: 0 18px 46px -12px rgba(10, 25, 60, .55); }
+.sheet:hover .cap { box-shadow: 0 18px 46px -12px rgba(10, 25, 60, .55); }
 .cap i { font-style: normal; font-weight: 600; opacity: .5; font-size: .82em; letter-spacing: .03em; }
 .sheet:hover .cap b { color: #285bff; }
 
@@ -248,8 +252,12 @@ button { font: inherit; color: inherit; }
   .desk:hover .sheet.s1 { animation-delay: -.2s; }
   .desk:hover .sheet.s2 { animation-delay: -1.5s; }
   .desk:hover .sheet.s3 { animation-delay: -2.6s; }
-  .desk:has(.sheet:hover) .sheet:not(:hover) { filter: blur(3px) saturate(.75); opacity: .48; scale: .93; }
-  .desk:hover .sheet:hover { scale: 1.12; z-index: 9; animation-play-state: paused; filter: none; opacity: 1; }
+  .desk:has(.sheet:hover) .sheet:not(:hover) { filter: blur(3px) saturate(.75); opacity: .48; scale: .93; animation-play-state: paused; }
+  /* 悬停单张纸：分两段 —— 先往上微微平移“抽出来”，再沉一下、升到最前层面浮着 */
+  .desk:hover .sheet:hover {
+    z-index: 9; filter: none; opacity: 1; animation-delay: 0s;
+    animation: sheetPick .88s cubic-bezier(.22, .8, .25, 1.1) forwards;
+  }
   .desk:has(.sheet:hover) .folder-front { filter: blur(1.2px); }
   .desk:has(.sheet:hover) .hint { opacity: .35; }
   .desk:hover .sticker { rotate: 6deg; }
@@ -257,6 +265,13 @@ button { font: inherit; color: inherit; }
   .desk:hover .glint { opacity: 1; scale: 1.25; }
 }
 @keyframes sheetFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes sheetPick {
+  0%   { translate: 0 0;      scale: 1; }
+  30%  { translate: 0 -16%;   scale: 1.04; }   /* 先从文件夹里往上出来 */
+  52%  { translate: 0 -7%;    scale: 1.06; }   /* 稍沉一下 */
+  78%  { translate: 0 -18%;   scale: 1.13; }
+  100% { translate: 0 -22%;   scale: 1.16; }   /* 浮到面前 */
+}
 
 .folder-front {
   position: absolute; left: 0; bottom: 0; width: 100%; height: 58%;
@@ -333,11 +348,13 @@ button { font: inherit; color: inherit; }
 
 /* ---------- 今日小签（翻开卡片） ---------- */
 .signs-section { padding-top: 80px; }
-.signs-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.signs-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; }
 .signs-head .sec-sub { margin-bottom: 0; }
+.signs-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 26px; }
+.signs-foot .sign-status { margin: 0; }
 .shuffle-btn {
   border: 1.4px solid var(--ink); background: transparent; color: var(--ink);
-  border-radius: 99px; padding: 10px 20px; font-size: 14px; font-weight: 700; cursor: pointer;
+  border-radius: 99px; padding: 10px 22px; font-size: 14px; font-weight: 700; cursor: pointer;
   transition: background .2s, color .2s, transform .2s, border-color .2s;
 }
 .shuffle-btn:hover { background: var(--ink); color: var(--paper); transform: translateY(-2px) rotate(-2deg); }
@@ -396,6 +413,14 @@ button { font: inherit; color: inherit; }
 .works-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
 .work { border-radius: 24px; overflow: hidden; }
 .work img { width: 100%; height: auto; display: block; border-radius: 24px; }
+.work-link { position: relative; display: block; text-decoration: none; border-radius: 24px; overflow: hidden; }
+.work-hint {
+  position: absolute; right: 14px; bottom: 14px; z-index: 2;
+  background: rgba(25, 26, 28, .82); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .06em;
+  padding: 7px 12px; border-radius: 99px; opacity: 0; transform: translateY(6px);
+  transition: opacity .3s ease, transform .3s ease; pointer-events: none;
+}
+.work-link:hover .work-hint, .work-link:focus-visible .work-hint { opacity: 1; transform: none; }
 
 .ad { display: block; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); transition: transform .4s cubic-bezier(.2, .8, .23, 1); }
 .ad img { width: 100%; height: auto; display: block; }
