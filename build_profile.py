@@ -751,6 +751,10 @@ def build_body(preview: bool = False) -> str:
   &nbsp;<sub>· 鼠标放我名字上试试</sub>
 </p>
 
+<p align="center">
+  <a href="https://xm-dmw.github.io/XM-DMW/" target="_blank" rel="noopener"><b>🌐 在线主页 · 不用登录 GitHub 也能看</b></a>
+</p>
+
 <br>
 
 <details>
