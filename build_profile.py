@@ -590,9 +590,9 @@ def build_project(idx: int) -> str:
         title = "星云校园卡管理系统"
         en = "NEBULA CAMPUS CARD SYSTEM"
         bullets = ["Web 界面版 + C 语言核心版",
-                   "修好启动批处理：编码 · 参数转发 · 路径",
-                   "设计报告 · 答辩 PPT · 演讲稿统一排版"]
-        tags = ["Python", "C", "批处理", "文档排版"]
+                   "真实文件工作台：读写 data.dat / liushui.json",
+                   "浏览器内充值 · 消费 · 挂失 · 写回原文件"]
+        tags = ["Python", "C", "文件读写", "本地优先"]
         foot = "信息系统设计 · 课程项目"
         tsize, ty = 40, 118
         bsize, bstart, bstep = 18, 206, 34
@@ -786,11 +786,11 @@ def build_body(preview: bool = False) -> str:
 <h3 align="center">🚀 我的项目</h3>
 
 <div align="center">
-  <img src="{ab}/project-01.svg" width="48%" alt="星云校园卡管理系统 —— Web 界面版 + C 语言核心版，修复启动批处理与文档排版">
+  <a href="https://xm-dmw.github.io/XM-DMW/projects/xingyun-file.html"><img src="{ab}/project-01.svg" width="48%" alt="星云校园卡管理系统 · 真实文件工作台 —— 在浏览器里读写 data.dat 与 liushui.json"></a>
   <img src="{ab}/project-02.svg" width="48%" alt="TTTLs 战前优化（TTTLs GAMEBOOST v2.0.2）—— Windows 游戏前清场与监控小工具">
 </div>
 
-<p align="center"><sub>课程项目 &amp; 自用小工具 · 源码暂未公开，想了解可以来 GitHub 找我聊</sub></p>
+<p align="center"><sub>点开星云校园卡项目，可以直接在浏览器里读写 data.dat 与 liushui.json · 源码暂未公开，想了解可以来 GitHub 找我聊</sub></p>
 
 <br>
 
