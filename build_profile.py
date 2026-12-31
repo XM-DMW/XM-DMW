@@ -574,6 +574,113 @@ def build_logo() -> str:
 
 
 # --------------------------------------------------------------------------- #
+# 「我的项目」两枚卡片 + 校园跑业务广告位（自包含配色，浅/深色页面通用）
+# --------------------------------------------------------------------------- #
+
+
+def build_project(idx: int) -> str:
+    dm = b64_font("dm-sans.woff2")
+    styles = font_style(dm)
+    W, H = 560, 420
+    if idx == 1:
+        bg, bd, ink, sub, accent = "#fffdf4", "#e6e0cf", "#191a1c", "#70766f", "#285bff"
+        chip_bg, chip_bd, chip_tx = "#eef4ff", "#c9d8ff", "#285bff"
+        body_tx = "#3f4642"
+        chip_label = "01 · 课程项目"
+        title = "星云校园卡管理系统"
+        en = "NEBULA CAMPUS CARD SYSTEM"
+        bullets = ["Web 界面版 + C 语言核心版",
+                   "修好启动批处理：编码 · 参数转发 · 路径",
+                   "设计报告 · 答辩 PPT · 演讲稿统一排版"]
+        tags = ["Python", "C", "批处理", "文档排版"]
+        foot = "信息系统设计 · 课程项目"
+        tsize, ty = 40, 118
+        bsize, bstart, bstep = 18, 206, 34
+    else:
+        bg, bd, ink, sub, accent = "#0e1b2c", "#274662", "#e8f1ff", "#7f9ab5", "#3fe0c5"
+        chip_bg, chip_bd, chip_tx = "#13293f", "#2b4a66", "#7fc6ff"
+        body_tx = "#cfe0f2"
+        chip_label = "02 · 桌面工具"
+        title = "TTTLs 战前优化"
+        en = "TTTLs GAMEBOOST · v2.0.2"
+        bullets = ["CPU / 内存 / 显卡 实时监控", "无畏契约 FPS 估算（估算）",
+                   "一键后台清场 · 高性能电源", "启动游戏 · 还原电源 · 日志"]
+        tags = ["C#", "WinForms", "Windows", "游戏优化"]
+        foot = "Windows 原生 · 本地小工具"
+        tsize, ty = 38, 114
+        bsize, bstart, bstep = 16.5, 190, 30
+
+    chip_w = text_w(chip_label, 13) + 34
+    parts = [f'<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="24" fill="{bg}" stroke="{bd}" stroke-width="3"/>']
+    parts.append(f'<rect x="36" y="32" width="{chip_w:.1f}" height="32" rx="16" fill="{chip_bg}" stroke="{chip_bd}" stroke-width="1.5"/>')
+    parts.append(f'<text class="dm" x="{36 + chip_w / 2:.1f}" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="{chip_tx}">{html.escape(chip_label)}</text>')
+    parts.append(f'<g transform="translate(504 50)" fill="{accent}"><path d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3 Z"/></g>')
+    parts.append(f'<text class="dm" x="36" y="{ty}" font-size="{tsize}" font-weight="900" fill="{ink}">{html.escape(title)}</text>')
+    parts.append(f'<text class="dm" x="36" y="{ty + 28}" font-size="11" font-weight="700" letter-spacing="3" fill="{sub}">{html.escape(en)}</text>')
+    parts.append(f'<line x1="36" y1="{ty + 48}" x2="{W - 36}" y2="{ty + 48}" stroke="{bd}" stroke-width="1.5"/>')
+
+    y = bstart
+    for b in bullets:
+        parts.append(f'<circle cx="44" cy="{y - 6}" r="4" fill="{accent}"/>')
+        parts.append(f'<text class="dm" x="58" y="{y}" font-size="{bsize}" font-weight="600" fill="{body_tx}">{html.escape(b)}</text>')
+        y += bstep
+
+    tag_y, tx = 338, 36
+    for tg in tags:
+        w = text_w(tg, 15) + 30
+        parts.append(f'<rect x="{tx:.1f}" y="{tag_y}" width="{w:.1f}" height="34" rx="17" fill="{chip_bg}" stroke="{chip_bd}" stroke-width="1.5"/>')
+        parts.append(f'<text class="dm" x="{tx + w / 2:.1f}" y="{tag_y + 22}" text-anchor="middle" font-size="15" font-weight="650" fill="{chip_tx}">{html.escape(tg)}</text>')
+        tx += w + 10
+    parts.append(f'<text class="dm" x="36" y="{H - 20}" font-size="13" font-weight="600" fill="{sub}">{html.escape(foot)}</text>')
+
+    if idx == 2:
+        parts.append(f'''
+<g>
+  <rect x="350" y="92" width="176" height="224" rx="16" fill="#0a1626" stroke="#23445f" stroke-width="1.6"/>
+  <circle cx="438" cy="150" r="33" fill="none" stroke="#1b3a4f" stroke-width="7"/>
+  <circle cx="438" cy="150" r="33" fill="none" stroke="#3fe0c5" stroke-width="7" stroke-linecap="round" stroke-dasharray="146 62" transform="rotate(-90 438 150)"/>
+  <text class="dm" x="438" y="158" text-anchor="middle" font-size="30" font-weight="900" fill="#e8fff8">417</text>
+  <text class="dm" x="438" y="176" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="2" fill="#7fb7c9">FPS</text>
+  <rect x="360" y="206" width="48" height="42" rx="8" fill="#102a3e"/>
+  <rect x="414" y="206" width="48" height="42" rx="8" fill="#102a3e"/>
+  <rect x="468" y="206" width="48" height="42" rx="8" fill="#102a3e"/>
+  <text class="dm" x="384" y="222" text-anchor="middle" font-size="9" fill="#7f9ab5">CPU</text>
+  <text class="dm" x="438" y="222" text-anchor="middle" font-size="9" fill="#7f9ab5">内存</text>
+  <text class="dm" x="492" y="222" text-anchor="middle" font-size="9" fill="#7f9ab5">显卡</text>
+  <text class="dm" x="384" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="#e8f1ff">4%</text>
+  <text class="dm" x="438" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="#e8f1ff">31%</text>
+  <text class="dm" x="492" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="#e8f1ff">0%</text>
+  <rect x="360" y="262" width="156" height="30" rx="15" fill="#35dfc4"/>
+  <text class="dm" x="438" y="282" text-anchor="middle" font-size="14" font-weight="800" fill="#08251f">一键清场</text>
+</g>''')
+
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{html.escape(title)}">'
+            f'<title>{html.escape(title)}</title><defs>{styles}</defs>{"".join(parts)}</svg>\n')
+
+
+def build_ad() -> str:
+    dm = b64_font("dm-sans.woff2")
+    styles = font_style(dm)
+    W, H = 1200, 260
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="校园跑业务：没空跑？不想跑？交给我。省时、省心、稳定、量大从优；来 GitHub 找我聊。">
+<title>校园跑业务</title>
+<defs>{styles}</defs>
+<rect x="2" y="2" width="{W - 4}" height="{H - 4}" rx="28" fill="#ffda37"/>
+<circle cx="1092" cy="36" r="92" fill="#ffcb1e"/>
+<text class="dm" x="58" y="52" font-size="15" font-weight="700" letter-spacing="4" fill="#285bff">BUSINESS · 校园跑</text>
+<text class="dm" x="54" y="142" font-size="72" font-weight="900" letter-spacing="2" fill="#191a1c">校园跑业务</text>
+<text class="dm" x="58" y="188" font-size="27" font-weight="700" fill="#191a1c">没空跑？不想跑？交给我。</text>
+<text class="dm" x="58" y="226" font-size="17" font-weight="600" fill="#4a4a2f">省时 · 省心 · 稳定 · 量大从优</text>
+<g>
+  <rect x="770" y="66" width="372" height="86" rx="43" fill="#285bff"/>
+  <text class="dm" x="956" y="121" text-anchor="middle" font-size="30" font-weight="800" fill="#ffffff">来 GitHub 找我聊 →</text>
+  <text class="dm" x="956" y="196" text-anchor="middle" font-size="16" font-weight="600" fill="#191a1c">提个 Issue，标题写「校园跑」</text>
+</g>
+</svg>
+'''
+
+
+# --------------------------------------------------------------------------- #
 # README + 本地预览
 # --------------------------------------------------------------------------- #
 
@@ -667,7 +774,26 @@ def build_body(preview: bool = False) -> str:
 <p align="center">
   XMDMW 是我小学创的第一个游戏的名字。<br>
   喜欢把想法做成能跑的东西：自动化、小工具，还有一点点逆向。<br>
-  写代码，也写点好玩的。
+  最近在折腾：<b>星云校园卡管理系统</b>、<b>TTTLs 战前优化</b>，还有自己的<b>校园跑小业务</b>。
+</p>
+
+<br>
+
+<h3 align="center">🚀 我的项目</h3>
+
+<div align="center">
+  <img src="{ab}/project-01.svg" width="48%" alt="星云校园卡管理系统 —— Web 界面版 + C 语言核心版，修复启动批处理与文档排版">
+  <img src="{ab}/project-02.svg" width="48%" alt="TTTLs 战前优化（TTTLs GAMEBOOST v2.0.2）—— Windows 游戏前清场与监控小工具">
+</div>
+
+<p align="center"><sub>课程项目 &amp; 自用小工具 · 源码暂未公开，想了解可以来 GitHub 找我聊</sub></p>
+
+<br>
+
+<h3 align="center">📣 校园跑业务</h3>
+
+<p align="center">
+  <a href="https://github.com/{u}/{u}/issues/new?title=%E6%A0%A1%E5%9B%AD%E8%B7%91%E5%92%A8%E8%AF%A2"><img src="{ab}/ad-campus-run.svg" width="100%" alt="校园跑业务：没空跑？不想跑？交给我。省时、省心、稳定、量大从优；来 GitHub 找我聊，提个 Issue 标题写「校园跑」。"></a>
 </p>
 
 <br>
@@ -769,6 +895,9 @@ def main() -> None:
         write(ASSETS / "stack-light.svg", build_stack(LIGHT, False))
         write(ASSETS / "stack-dark.svg", build_stack(DARK, True))
         write(ASSETS / "logo.svg", build_logo())
+        write(ASSETS / "project-01.svg", build_project(1))
+        write(ASSETS / "project-02.svg", build_project(2))
+        write(ASSETS / "ad-campus-run.svg", build_ad())
         readme = "<!-- XM-DMW · My Portfolio 主页。本文件与 assets/ 由 build_profile.py 生成：改内容请改脚本顶部 CONFIG 后重新运行。 -->\n\n" + build_body()
         write(ROOT / "README.md", readme)
 
