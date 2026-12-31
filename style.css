@@ -233,6 +233,43 @@ button { font: inherit; color: inherit; }
 .art-pill { flex: 1; height: 38%; border-radius: 99px; background: #285bff; opacity: .92; }
 .art-run { flex: 1; height: 100%; border-radius: 12%; background: #ffda37; border: 1px solid #e2c235; }
 
+/* ---------- 两侧小卡片：左=项目票券（点一下直达项目页），右=校园跑路线（整张可点） ---------- */
+.sheet.s1, .sheet.s3 { text-decoration: none; }
+.sheet-in.proj-paper, .sheet-in.quest-paper { padding: 7% 8% 6%; gap: 3.4%; justify-content: flex-start; }
+.proj-ticket {
+  display: flex; align-items: center; gap: 6%; width: 100%;
+  padding: 5% 6%; border: 1px solid var(--line); border-radius: 13px;
+  background: color-mix(in srgb, var(--card) 80%, var(--paper)); color: var(--ink);
+  text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s, background .2s;
+}
+.proj-ticket:hover, .proj-ticket:focus-visible { border-color: var(--blue); transform: translateY(-1px); box-shadow: 0 8px 16px -10px rgba(23, 50, 140, .5); background: color-mix(in srgb, var(--blue) 6%, var(--card)); }
+.proj-ticket:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.pt-art { flex: none; width: 22%; color: var(--blue); }
+.pt-art svg { display: block; width: 100%; height: auto; }
+.proj-ticket-boost .pt-art { color: var(--ink); }
+.pt-txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pt-txt b { font-size: clamp(9px, 1.05vw, 12px); font-weight: 850; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt-txt i { font-style: normal; font-size: clamp(7.5px, .88vw, 9.5px); font-weight: 650; color: var(--hint); letter-spacing: .02em; white-space: nowrap; }
+.pt-txt em { font-style: normal; color: var(--blue); font-weight: 800; }
+.proj-hint { margin-top: auto; padding-top: 3%; font-size: clamp(7.5px, .9vw, 9.5px); font-weight: 650; letter-spacing: .04em; color: var(--hint); }
+
+.quest-paper .quest-art { display: block; margin-top: 1.5%; color: var(--blue); }
+.quest-art svg { display: block; width: 100%; height: auto; }
+.quest-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.quest-tags i { font-style: normal; padding: 1px 7px; border-radius: 99px; background: color-mix(in srgb, var(--blue) 10%, transparent); color: var(--blue); font-size: clamp(7.5px, .9vw, 9.5px); font-weight: 800; letter-spacing: .04em; }
+.quest-cta { margin-top: auto; padding-top: 3%; display: flex; justify-content: space-between; align-items: center; font-size: clamp(9px, 1.02vw, 11px); font-weight: 800; color: var(--ink); }
+.quest-cta em { font-style: normal; display: inline-grid; place-items: center; width: clamp(18px, 2.4vw, 24px); height: clamp(18px, 2.4vw, 24px); border-radius: 50%; background: var(--ink); color: var(--paper); font-size: .95em; transition: transform .25s ease; }
+.sheet.s3:hover .quest-cta em, .sheet.s3:focus-visible .quest-cta em { transform: translateX(3px); }
+/* 触屏没有 hover：把两侧纸片稍微散开一点，让两张项目票券都露在文件夹外面，可直接点 */
+@media (hover: none) {
+  .desk .sheet.s1 { --x: -100%; --y: 10%; --r: -12deg; }
+  .desk .sheet.s3 { --x: 100%; --y: 11%; --r: 12deg; }
+}
+@media (max-width: 520px) {
+  .pt-txt i { display: none; }
+  .proj-ticket { padding: 4% 6%; }
+}
+
 .sheet-in.cover {
   background: linear-gradient(135deg, #4f86ff, #285bff 55%, #1636a8);
   color: #fff; padding: 8% 8% 6%; align-items: center; justify-content: space-between;
