@@ -163,7 +163,7 @@ button { font: inherit; color: inherit; }
 /* ---------- desk / folder ---------- */
 .desk {
   position: relative; width: min(480px, 74vw); aspect-ratio: 1 / 1.02;
-  margin-top: 4px; cursor: pointer; isolation: isolate; user-select: none;
+  margin-top: 22px; cursor: pointer; isolation: isolate; user-select: none;
   transform: perspective(1100px) rotateX(calc(var(--my, 0) * -4deg)) rotateY(calc(var(--mx, 0) * 6deg));
   translate: calc(var(--mx, 0) * 5px) calc(var(--my, 0) * 4px);
   transition: transform .25s ease-out, translate .25s ease-out;
@@ -192,16 +192,28 @@ button { font: inherit; color: inherit; }
   transform-origin: 50% 100%; pointer-events: auto;
   border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left;
   display: flex; flex-direction: column; cursor: pointer; outline: none;
-  transition: transform .62s cubic-bezier(.2, .8, .23, 1), scale .35s ease, opacity .35s ease, filter .35s ease;
+  transition: transform .62s cubic-bezier(.2, .8, .23, 1), translate .62s cubic-bezier(.2, .8, .23, 1), scale .55s cubic-bezier(.2, .8, .23, 1), opacity .35s ease, filter .35s ease;
   will-change: transform;
 }
-.sheet.s1 { --x: -58%; --y: 21%; --r: -12deg; --fx: -82%; --fy: 0%; --fr: -18deg; z-index: 1; }
-.sheet.s2 { --x: 0%;   --y: 6%;  --r: 2deg;   --fx: 0%;   --fy: -10%; --fr: 1deg;   z-index: 2; }
-.sheet.s3 { --x: 58%;  --y: 22%; --r: 12deg;  --fx: 82%;  --fy: 1%;  --fr: 18deg;  z-index: 1; }
+.sheet.s1 { --x: -58%; --y: 21%; --r: -12deg; --fx: -82%; --fy: 13%; --fr: -18deg; z-index: 1; }
+.sheet.s2 { --x: 0%;   --y: 6%;  --r: 2deg;   --fx: 0%;   --fy: 6%;  --fr: 1deg;   z-index: 2; }
+.sheet.s3 { --x: 58%;  --y: 22%; --r: 12deg;  --fx: 82%;  --fy: 14%;  --fr: 18deg;  z-index: 1; }
 .sheet {
   transform: translate(calc(-50% + var(--x) + var(--mx, 0) * -10px), calc(var(--y) + var(--my, 0) * -7px)) rotate(var(--r));
 }
 .sheet:focus-visible .sheet-in { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* 升降分三层：.sheet 的盒子只负责散开位置（保持不动，命中区域稳定），
+   .sheet-lift 负责悬停时的一次性抬起与放大（纯 transition，不回弹），
+   .sheet-float 负责从文件夹里缓缓漂浮。抬起的只是内层，鼠标停在原地
+   不会因为纸片“移走”而反复触发/取消 hover。 */
+.sheet-lift {
+  flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column;
+  transform-origin: 50% 100%;
+  transition: translate .55s cubic-bezier(.2, .8, .23, 1), scale .55s cubic-bezier(.2, .8, .23, 1);
+  will-change: translate, scale;
+}
+.sheet-float { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; }
 
 .sheet-in {
   flex: 1 1 auto; min-height: 0; width: 100%; overflow: hidden;
@@ -248,30 +260,26 @@ button { font: inherit; color: inherit; }
 @media (hover: hover) {
   .desk:hover .floor { transform: scale(1.04); opacity: .9; }
   .desk:hover .folder-back { transform: translateY(7%) scale(.94); }
-  .desk:hover .sheet { transform: translate(calc(-50% + var(--fx) + var(--mx, 0) * -16px), calc(var(--fy) + var(--my, 0) * -10px)) rotate(var(--fr)); animation: sheetFloat 4.8s ease-in-out infinite; }
-  .desk:hover .sheet.s1 { animation-delay: -.2s; }
-  .desk:hover .sheet.s2 { animation-delay: -1.5s; }
-  .desk:hover .sheet.s3 { animation-delay: -2.6s; }
-  .desk:has(.sheet:hover) .sheet:not(:hover) { filter: blur(3px) saturate(.75); opacity: .48; scale: .93; animation-play-state: paused; }
-  /* 悬停单张纸：分两段 —— 先往上微微平移“抽出来”，再沉一下、升到最前层面浮着 */
-  .desk:hover .sheet:hover {
-    z-index: 9; filter: none; opacity: 1; animation-delay: 0s;
-    animation: sheetPick .88s cubic-bezier(.22, .8, .25, 1.1) forwards;
-  }
+  .desk:hover .sheet { transform: translate(calc(-50% + var(--fx) + var(--mx, 0) * -16px), calc(var(--fy) + var(--my, 0) * -10px)) rotate(var(--fr)); }
+  .desk:hover .sheet .sheet-float { animation: sheetFloat 4.8s ease-in-out infinite; }
+  .desk:hover .sheet.s1 .sheet-float { animation-delay: -.2s; }
+  .desk:hover .sheet.s2 .sheet-float { animation-delay: -1.5s; }
+  .desk:hover .sheet.s3 .sheet-float { animation-delay: -2.6s; }
+  .desk:has(.sheet:hover) .sheet:not(:hover) { filter: blur(3px) saturate(.75); opacity: .48; scale: .93; }
+  .desk:has(.sheet:hover) .sheet:not(:hover) .sheet-float { animation-play-state: paused; }
   .desk:has(.sheet:hover) .folder-front { filter: blur(1.2px); }
   .desk:has(.sheet:hover) .hint { opacity: .35; }
   .desk:hover .sticker { rotate: 6deg; }
   .desk:hover .hint { translate: -8px -6px; }
   .desk:hover .glint { opacity: 1; scale: 1.25; }
+
+  /* 悬停单张纸：一次平滑抬到最前面。只做单调的抬起（不再“上→下→上”回弹），
+     抬起的是内层 .sheet-lift，按钮盒子留在原位，指针不会丢失 hover。 */
+  .desk:hover .sheet:hover { z-index: 9; filter: none; opacity: 1; }
+  .desk:hover .sheet:hover .sheet-lift { translate: 0 -12%; scale: 1.1; }
+  .desk:hover .sheet:hover .sheet-float { animation-play-state: paused; }
 }
 @keyframes sheetFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
-@keyframes sheetPick {
-  0%   { translate: 0 0;      scale: 1; }
-  30%  { translate: 0 -16%;   scale: 1.04; }   /* 先从文件夹里往上出来 */
-  52%  { translate: 0 -7%;    scale: 1.06; }   /* 稍沉一下 */
-  78%  { translate: 0 -18%;   scale: 1.13; }
-  100% { translate: 0 -22%;   scale: 1.16; }   /* 浮到面前 */
-}
 
 .folder-front {
   position: absolute; left: 0; bottom: 0; width: 100%; height: 58%;
@@ -374,25 +382,33 @@ button { font: inherit; color: inherit; }
 .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
 .flip-face {
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
-  padding: 24px 22px; border-radius: 22px; text-align: left;
+  padding: 24px 22px; border-radius: 22px; text-align: center;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  box-shadow: 0 20px 44px -26px rgba(10, 20, 50, .5);
+  border: 1.5px solid transparent;
 }
 .flip-back { transform: rotateY(180deg); }
-.fc-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .2em; opacity: .82; }
+.fc-top { display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: 12px; font-weight: 700; letter-spacing: .16em; opacity: .78; }
 .fc-num { letter-spacing: .08em; }
-.fc-main { font-size: clamp(44px, 6.4vw, 68px); font-weight: 900; letter-spacing: .06em; line-height: 1.05; }
-.fc-main.small { font-size: clamp(34px, 4.8vw, 52px); letter-spacing: .02em; }
-.fc-sub { font-size: 12px; font-weight: 600; letter-spacing: .16em; opacity: .62; }
-.fc-quote { font-size: clamp(19px, 2.2vw, 25px); font-weight: 800; line-height: 1.55; letter-spacing: .01em; }
-.fc-sign { font-size: 12px; font-weight: 600; opacity: .6; letter-spacing: .08em; text-align: right; }
 
-.flip-card.t0 .flip-front { background: linear-gradient(135deg, #4f86ff, #285bff 55%, #1636a8); color: #fff; }
-.flip-card.t0 .flip-back { background: var(--card); color: var(--ink); border: 1.5px solid var(--line); }
-.flip-card.t1 .flip-front { background: var(--card); color: var(--ink); border: 1.5px solid var(--line); }
-.flip-card.t1 .flip-back { background: #ffda37; color: #191a1c; }
-.flip-card.t2 .flip-front { background: #ffda37; color: #191a1c; }
-.flip-card.t2 .flip-back { background: linear-gradient(135deg, #20365f, #12264a); color: #f5f0e2; }
+/* 主标题与背面金句整体居中：撑满中间区域，在其中水平 + 垂直居中 */
+.fc-main, .fc-quote-wrap { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; width: 100%; text-align: center; }
+.fc-main { font-size: clamp(56px, 6.4vw, 68px); font-weight: 900; letter-spacing: .06em; line-height: 1.05; }
+.fc-main.len3 { font-size: clamp(44px, 5.2vw, 56px); letter-spacing: .04em; }
+.fc-main.len4 { font-size: clamp(36px, 4.4vw, 46px); letter-spacing: .02em; }
+.fc-main.len5 { font-size: clamp(28px, 3.6vw, 38px); letter-spacing: .02em; }
+.fc-sub { width: 100%; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .16em; opacity: .62; }
+.fc-quote { font-size: clamp(19px, 2.2vw, 25px); font-weight: 800; line-height: 1.55; letter-spacing: .01em; text-align: center; text-wrap: balance; }
+.fc-sign { width: 100%; text-align: center; font-size: 12px; font-weight: 600; opacity: .6; letter-spacing: .08em; }
+
+/* 未翻开：浅色系（蓝 / 黄 / 橙 各一档马卡龙浅底） */
+.flip-card.t0 .flip-front { background: linear-gradient(150deg, #f5f9ff, #e5eeff 58%, #d8e6ff); color: #152a5e; border-color: #cbdcff; box-shadow: 0 22px 46px -28px rgba(23, 36, 74, .38); }
+.flip-card.t1 .flip-front { background: linear-gradient(150deg, #fffdf3, #fff4c9 58%, #ffeda9); color: #3a2f0a; border-color: #f3e2a2; box-shadow: 0 22px 46px -28px rgba(74, 58, 10, .32); }
+.flip-card.t2 .flip-front { background: linear-gradient(150deg, #fff9f5, #ffeade 58%, #ffdfcc); color: #5b2410; border-color: #f8d4c0; box-shadow: 0 22px 46px -28px rgba(91, 36, 16, .30); }
+
+/* 翻开后：颜色鲜艳（亮蓝渐变 / 亮黄 / 亮橙） */
+.flip-card.t0 .flip-back { background: linear-gradient(135deg, #4f86ff, #285bff 55%, #1636a8); color: #fff; box-shadow: 0 22px 46px -24px rgba(22, 54, 168, .55); }
+.flip-card.t1 .flip-back { background: linear-gradient(135deg, #ffe066, #ffda37 55%, #ffc61a); color: #191a1c; box-shadow: 0 22px 46px -24px rgba(160, 120, 10, .45); }
+.flip-card.t2 .flip-back { background: linear-gradient(135deg, #ffb07c, #ff8558 52%, #ff5f2e); color: #1c0d06; box-shadow: 0 22px 46px -24px rgba(200, 70, 20, .5); }
 
 .sign-status { margin: 26px 0 0; text-align: center; font-size: 15px; color: var(--hint); font-weight: 600; min-height: 1.4em; }
 .sign-status b { color: var(--blue); }
