@@ -363,8 +363,32 @@
     });
   });
 
-  /* 纸张悬停抬起由纯 CSS 完成（.sheet-lift 单次平滑过渡，不再有回弹关键帧，
-     也不再需要 JS 切换 is-picking / is-picked 类）。 */
+  /* 文件夹卡片：先从口袋（folder-front / 回形针后面）向上抽出来，完全出来后再置顶并轻轻落回 */
+  if (desk && window.matchMedia('(hover: hover)').matches) {
+    desk.querySelectorAll('.sheet').forEach((sheet) => {
+      let liftTimer = 0;
+      sheet.addEventListener('pointerenter', () => {
+        window.clearTimeout(liftTimer);
+        sheet.classList.remove('is-out');
+        if (reduced) { sheet.classList.remove('is-pulling'); sheet.classList.add('is-out'); return; }
+        sheet.classList.remove('is-pulling');
+        void sheet.offsetWidth; /* 让抽出动画从起点重新开始 */
+        sheet.classList.add('is-pulling');
+        liftTimer = window.setTimeout(() => {
+          if (!sheet.matches(':hover')) { sheet.classList.remove('is-pulling'); return; }
+          sheet.classList.remove('is-pulling');
+          sheet.classList.add('is-out');
+        }, 470);
+      });
+      sheet.addEventListener('pointerleave', () => {
+        window.clearTimeout(liftTimer);
+        sheet.classList.remove('is-pulling', 'is-out');
+      });
+    });
+  }
+
+  /* 悬停抬起由 .is-pulling / .is-out 两个类驱动 .sheet-lift 的 CSS transition，
+     不再有回弹关键帧，也不再有 is-picking / is-picked 类。 */
   if (desk) {
     desk.addEventListener('click', (e) => {
       if (e.target && e.target.closest && e.target.closest('.sheet')) return;
