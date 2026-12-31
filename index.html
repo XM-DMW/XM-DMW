@@ -28,9 +28,9 @@
     <span>XM-DMW</span>
   </a>
   <nav class="site-nav" aria-label="页面导航">
+    <a href="#signs">小签</a>
     <a href="#about">关于</a>
     <a href="#works">项目</a>
-    <a href="#signs">小签</a>
     <a href="#business">业务</a>
   </nav>
   <div class="head-actions">
@@ -58,43 +58,50 @@
 
     <p class="tagline" aria-live="polite"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
 
-    <div class="desk" id="desk" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="collection" aria-label="打开作品文件夹">
+    <div class="desk" id="desk">
       <div class="floor" aria-hidden="true"></div>
       <div class="folder-back" aria-hidden="true"><i class="tab"></i></div>
 
-      <div class="sheets" aria-hidden="true">
-        <article class="sheet s1">
-          <div class="sheet-in paper">
-            <div class="row"><b>NOTES</b><span>01</span></div>
-            <div class="bar w80"></div>
-            <div class="bar w60"></div>
-            <div class="bar w72"></div>
-            <div class="bar w52"></div>
-            <div class="bar w66"></div>
-            <div class="pillbar"></div>
-          </div>
-        </article>
+      <!-- 三张可交互的纸：左=我的项目 / 中=今日小签 / 右=校园跑业务 -->
+      <div class="sheets">
+        <button class="sheet s1" type="button" data-cat="works" aria-label="我的项目 · Projects">
+          <span class="sheet-in paper">
+            <span class="row"><b>PROJECTS</b><span>01</span></span>
+            <span class="sheet-art">
+              <i class="art-block art-blue"></i>
+              <i class="art-block art-ink"></i>
+            </span>
+            <span class="bar w80"></span>
+            <span class="bar w60"></span>
+            <span class="bar w70"></span>
+          </span>
+          <span class="cap"><b>我的项目</b><i>Projects</i></span>
+        </button>
 
-        <article class="sheet s2">
-          <div class="sheet-in cover">
-            <div class="row"><span>SELECTED</span><span>2026</span></div>
-            <div class="cover-xm">XM</div>
-            <div class="cover-sub">PORTFOLIO</div>
-            <div class="cover-line"></div>
-            <div class="row foot"><span>XM-DMW</span><span>XMDMW</span></div>
-          </div>
-        </article>
+        <button class="sheet s2" type="button" data-cat="signs" aria-label="今日小签 · Daily Signs">
+          <span class="sheet-in cover">
+            <span class="row"><span>SELECTED</span><span>2026</span></span>
+            <span class="cover-xm">今日小签</span>
+            <span class="cover-sub">DAILY SIGNS</span>
+            <span class="cover-line"></span>
+            <span class="row foot"><span>XM-DMW</span><span>XMDMW</span></span>
+          </span>
+          <span class="cap"><b>今日小签</b><i>Daily Signs</i></span>
+        </button>
 
-        <article class="sheet s3">
-          <div class="sheet-in paper">
-            <div class="row"><b>WORKS</b><span>03</span></div>
-            <img class="mini-badge" src="assets/logo.svg" alt="">
-            <div class="bar w86"></div>
-            <div class="bar w66"></div>
-            <div class="bar w78"></div>
-            <div class="bar w54"></div>
-          </div>
-        </article>
+        <button class="sheet s3" type="button" data-cat="ad" aria-label="校园跑业务 · Side Quest">
+          <span class="sheet-in paper">
+            <span class="row"><b>SIDE QUEST</b><span>03</span></span>
+            <span class="sheet-art">
+              <i class="art-pill"></i>
+              <i class="art-run"></i>
+            </span>
+            <span class="bar w80"></span>
+            <span class="bar w66"></span>
+            <span class="bar w74"></span>
+          </span>
+          <span class="cap"><b>校园跑业务</b><i>Side Quest</i></span>
+        </button>
       </div>
 
       <div class="folder-front" aria-hidden="true">
@@ -117,7 +124,8 @@
         <path d="M5 28V19a15 15 0 0 1 30 0v60a11 11 0 1 1-22 0V29a6 6 0 1 1 12 0v41" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
       </svg>
 
-      <div class="sticker" aria-hidden="true">
+      <!-- 小恶魔贴纸：眼睛跟着鼠标转 + 眨眼 -->
+      <div class="sticker" id="sticker" aria-hidden="true">
         <svg viewBox="-55 -55 110 110">
           <path d="M -25.2 -23.1 L -39.9 -46.2 L -10.92 -36.12 Z" fill="#ff8558" stroke="#ffffff" stroke-width="8.4" paint-order="stroke" stroke-linejoin="round"/>
           <path d="M 25.2 -23.1 L 39.9 -46.2 L 10.92 -36.12 Z" fill="#ff8558" stroke="#ffffff" stroke-width="8.4" paint-order="stroke" stroke-linejoin="round"/>
@@ -125,10 +133,14 @@
           <path d="M -25.2 -23.1 L -39.9 -46.2 L -10.92 -36.12 Z" fill="#ff8558" stroke="#151617" stroke-width="2.4" stroke-linejoin="round"/>
           <path d="M 25.2 -23.1 L 39.9 -46.2 L 10.92 -36.12 Z" fill="#ff8558" stroke="#151617" stroke-width="2.4" stroke-linejoin="round"/>
           <circle r="42" fill="#ffda37" stroke="#151617" stroke-width="2.4"/>
-          <ellipse class="eye" cx="-13.9" cy="-2.5" rx="4.8" ry="10.1" fill="#18191b"/>
-          <ellipse class="eye" cx="13.9" cy="-2.5" rx="4.8" ry="10.1" fill="#18191b"/>
-          <path d="M -16 11.8 C -8.4 23.5 8.4 23.5 16 11.8" fill="none" stroke="#18191b" stroke-width="4" stroke-linecap="round"/>
-          <path d="M 1.7 19.3 L 7.6 19.3 L 4.6 26 Z" fill="#18191b"/>
+          <g class="eyes">
+            <ellipse cx="-13.9" cy="-3" rx="8.6" ry="12" fill="#ffffff" stroke="#151617" stroke-width="2"/>
+            <ellipse cx="13.9" cy="-3" rx="8.6" ry="12" fill="#ffffff" stroke="#151617" stroke-width="2"/>
+            <ellipse class="pupil" cx="-13.9" cy="-3" rx="4.4" ry="6.2" fill="#18191b"/>
+            <ellipse class="pupil" cx="13.9" cy="-3" rx="4.4" ry="6.2" fill="#18191b"/>
+          </g>
+          <path d="M -16 13 C -8.4 24.5 8.4 24.5 16 13" fill="none" stroke="#18191b" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 1.7 20.3 L 7.6 20.3 L 4.6 27 Z" fill="#18191b"/>
         </svg>
       </div>
 
@@ -145,7 +157,23 @@
     </div>
   </div>
 
-  <a class="scroll-cue" href="#about" aria-label="向下滚动">scroll <span aria-hidden="true">↓</span></a>
+  <a class="scroll-cue" href="#signs" aria-label="向下滚动">scroll <span aria-hidden="true">↓</span></a>
+</section>
+
+<!-- ============================== DAILY SIGNS（提前，翻开卡片） ============================== -->
+<section class="section signs-section" id="signs">
+  <div class="signs-head">
+    <div>
+      <p class="sec-kicker reveal">DAILY SIGNS</p>
+      <h2 class="sec-title reveal">今日小签</h2>
+      <p class="sec-sub reveal">点一下翻开 —— 不只有节气，还有一点点鸡汤。</p>
+    </div>
+    <button class="shuffle-btn reveal" id="shuffleSigns" type="button">换一批 ↻</button>
+  </div>
+
+  <div class="flip-deck" id="signDeck" aria-live="polite"></div>
+  <noscript><p class="sign-status">需要启用 JavaScript 才能翻开小签。</p></noscript>
+  <p class="sign-status" id="signStatus" aria-live="polite">共 3 张 · 点一张翻开 ✦</p>
 </section>
 
 <!-- ============================== ABOUT ============================== -->
@@ -186,26 +214,6 @@
   </div>
 </section>
 
-<!-- ============================== SIGNS ============================== -->
-<section class="section" id="signs">
-  <p class="sec-kicker reveal">DAILY SIGNS</p>
-  <h2 class="sec-title reveal">今日小签</h2>
-  <p class="sec-sub reveal">点一下，抽一支今天的宜忌签 —— 慢慢来，比较快。</p>
-
-  <div class="signs-row">
-    <button class="tilt sign reveal" type="button" data-sign="宜 写代码 · 忌 内耗" aria-label="今日小签 01：宜写代码，忌内耗">
-      <img src="assets/card-01-light.svg" alt="今日小签 01：宜写代码，忌内耗">
-    </button>
-    <button class="tilt sign reveal" type="button" data-sign="宜 拆东西 · 忌 想太多" aria-label="今日小签 02：宜拆东西，忌想太多">
-      <img src="assets/card-02-light.svg" alt="今日小签 02：宜拆东西，忌想太多">
-    </button>
-    <button class="tilt sign reveal" type="button" data-sign="宜 早睡 · 忌 熬夜" aria-label="今日小签 03：宜早睡，忌熬夜">
-      <img src="assets/card-03-light.svg" alt="今日小签 03：宜早睡，忌熬夜">
-    </button>
-  </div>
-  <p class="sign-status" id="signStatus" aria-live="polite">点一张小签试试 ✦</p>
-</section>
-
 <!-- ============================== BUSINESS ============================== -->
 <section class="section" id="business">
   <p class="sec-kicker reveal">SIDE QUEST</p>
@@ -235,20 +243,30 @@
 <!-- ============================== DIALOG ============================== -->
 <dialog class="collection" id="collection" aria-labelledby="colTitle">
   <div class="col-bar">
-    <h2 id="colTitle">Selected Works <sub>2026 — 2027</sub></h2>
+    <h2 id="colTitle">Selected Works</h2>
     <button class="col-close" type="button" id="colClose" aria-label="关闭">✕</button>
   </div>
-  <p class="col-lead">随手翻翻 —— 三张小签，两个项目。</p>
-  <div class="col-grid">
-    <figure><img src="assets/card-01-light.svg" alt="今日小签 01：宜写代码，忌内耗"><figcaption>今日小签 · 01</figcaption></figure>
-    <figure><img src="assets/card-02-light.svg" alt="今日小签 02：宜拆东西，忌想太多"><figcaption>今日小签 · 02</figcaption></figure>
-    <figure><img src="assets/card-03-light.svg" alt="今日小签 03：宜早睡，忌熬夜"><figcaption>今日小签 · 03</figcaption></figure>
-  </div>
-  <div class="col-grid two">
-    <figure><img src="assets/project-01.svg" alt="星云校园卡管理系统"><figcaption>星云校园卡管理系统 · 课程项目</figcaption></figure>
-    <figure><img src="assets/project-02.svg" alt="TTTLs 战前优化"><figcaption>TTTLs 战前优化 · TTTLs GAMEBOOST v2.0.2</figcaption></figure>
-  </div>
-  <p class="col-note">想看更多？来 <a href="https://github.com/XM-DMW" target="_blank" rel="noopener noreferrer">GitHub @XM-DMW ↗</a> 找我。</p>
+
+  <section class="col-panel" data-panel="signs">
+    <p class="col-lead">今日小签 —— 点开一张，翻开看看。</p>
+    <div class="flip-deck flip-deck-dialog" id="dialogSigns"></div>
+  </section>
+
+  <section class="col-panel" data-panel="works">
+    <p class="col-lead">两个最近在做的项目 —— 课程项目 &amp; 自用小工具。</p>
+    <div class="col-grid two">
+      <figure><img src="assets/project-01.svg" alt="星云校园卡管理系统"><figcaption>星云校园卡管理系统 · 课程项目</figcaption></figure>
+      <figure><img src="assets/project-02.svg" alt="TTTLs 战前优化"><figcaption>TTTLs 战前优化 · TTTLs GAMEBOOST v2.0.2</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="col-panel" data-panel="ad">
+    <p class="col-lead">没空跑？不想跑？交给我。</p>
+    <a class="ad" href="https://github.com/XM-DMW/XM-DMW/issues/new?title=%E6%A0%A1%E5%9B%AD%E8%B7%91%E5%92%A8%E8%AF%A2" target="_blank" rel="noopener noreferrer">
+      <img src="assets/ad-campus-run.svg" alt="校园跑业务：没空跑？不想跑？交给我。省时、省心、稳定、量大从优；来 GitHub 找我聊，提个 Issue 标题写「校园跑」。">
+    </a>
+    <p class="col-note">想咨询？<a href="https://github.com/XM-DMW/XM-DMW/issues/new?title=%E6%A0%A1%E5%9B%AD%E8%B7%91%E5%92%A8%E8%AF%A2" target="_blank" rel="noopener noreferrer">来 GitHub 提个 Issue</a>，标题写「校园跑」就行。</p>
+  </section>
 </dialog>
 
 <script src="main.js" defer></script>
