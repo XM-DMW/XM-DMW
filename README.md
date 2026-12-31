@@ -56,11 +56,11 @@
 <h3 align="center">🚀 我的项目</h3>
 
 <div align="center">
-  <img src="https://cdn.jsdelivr.net/gh/XM-DMW/XM-DMW@main/assets/project-01.svg" width="48%" alt="星云校园卡管理系统 —— Web 界面版 + C 语言核心版，修复启动批处理与文档排版">
+  <a href="https://xm-dmw.github.io/XM-DMW/projects/xingyun-file.html"><img src="https://cdn.jsdelivr.net/gh/XM-DMW/XM-DMW@main/assets/project-01.svg" width="48%" alt="星云校园卡管理系统 · 真实文件工作台 —— 在浏览器里读写 data.dat 与 liushui.json"></a>
   <img src="https://cdn.jsdelivr.net/gh/XM-DMW/XM-DMW@main/assets/project-02.svg" width="48%" alt="TTTLs 战前优化（TTTLs GAMEBOOST v2.0.2）—— Windows 游戏前清场与监控小工具">
 </div>
 
-<p align="center"><sub>课程项目 &amp; 自用小工具 · 源码暂未公开，想了解可以来 GitHub 找我聊</sub></p>
+<p align="center"><sub>点开星云校园卡项目，可以直接在浏览器里读写 data.dat 与 liushui.json · 源码暂未公开，想了解可以来 GitHub 找我聊</sub></p>
 
 <br>
 
