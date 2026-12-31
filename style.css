@@ -195,9 +195,9 @@ button { font: inherit; color: inherit; }
   transition: transform .62s cubic-bezier(.2, .8, .23, 1), translate .62s cubic-bezier(.2, .8, .23, 1), scale .55s cubic-bezier(.2, .8, .23, 1), opacity .35s ease, filter .35s ease;
   will-change: transform;
 }
-.sheet.s1 { --x: -58%; --y: 21%; --r: -12deg; --fx: -104%; --fy: 7%; --fr: -20deg; z-index: 1; }
-.sheet.s2 { --x: 0%;   --y: 6%;  --r: 2deg;   --fx: 0%;   --fy: 2%;  --fr: 1deg;   z-index: 2; }
-.sheet.s3 { --x: 58%;  --y: 22%; --r: 12deg;  --fx: 104%;  --fy: 8%;  --fr: 20deg;  z-index: 1; }
+.sheet.s1 { --x: -58%; --y: 21%; --r: -12deg; --fx: -82%; --fy: 13%; --fr: -18deg; --rise: -55%; z-index: 1; }
+.sheet.s2 { --x: 0%;   --y: 6%;  --r: 2deg;   --fx: 0%;    --fy: 6%;  --fr: 1deg;   --rise: -31%; z-index: 2; }
+.sheet.s3 { --x: 58%;  --y: 22%; --r: 12deg;  --fx: 82%;   --fy: 14%; --fr: 18deg;  --rise: -57%; z-index: 1; }
 .sheet {
   transform: translate(calc(-50% + var(--x) + var(--mx, 0) * -10px), calc(var(--y) + var(--my, 0) * -7px)) rotate(var(--r));
 }
@@ -298,10 +298,6 @@ button { font: inherit; color: inherit; }
   .desk:hover .floor { transform: scale(1.04); opacity: .9; }
   .desk:hover .folder-back { transform: translateY(7%) scale(.94); }
   .desk:hover .sheet { transform: translate(calc(-50% + var(--fx) + var(--mx, 0) * -16px), calc(var(--fy) + var(--my, 0) * -10px)) rotate(var(--fr)); }
-  /* 三张纸依次被“抽出来”：中 → 左 → 右，轻微错峰，一次性散开并浮起来 */
-  .desk:hover .sheet.s2 { transition-delay: 0s; }
-  .desk:hover .sheet.s1 { transition-delay: .07s; }
-  .desk:hover .sheet.s3 { transition-delay: .13s; }
   .desk:hover .sheet .sheet-float { animation: sheetFloat 4.8s ease-in-out infinite; }
   .desk:hover .sheet.s1 .sheet-float { animation-delay: -.2s; }
   .desk:hover .sheet.s2 .sheet-float { animation-delay: -1.5s; }
@@ -315,11 +311,13 @@ button { font: inherit; color: inherit; }
   .desk:hover .hint { translate: -8px -6px; }
   .desk:hover .glint { opacity: 1; scale: 1.25; }
 
-  /* 悬停单张纸：一次平滑“抽出来”到最前面（-15% / 1.12），单调过渡不回弹；
-     抬起的是内层 .sheet-lift，按钮盒子留在原位，指针不会丢失 hover。 */
-  .desk:hover .sheet:hover { z-index: 9; filter: none; opacity: 1; }
-  .desk:hover .sheet:hover .sheet-lift { translate: 0 -15%; scale: 1.12; }
   .desk:hover .sheet:hover .sheet-float { animation-play-state: paused; }
+  /* 抽出：贴着文件夹里侧向上滑出来，这一阶段不提升 z-index，仍被 folder-front / 回形针挡着，不穿模 */
+  .sheet.is-pulling .sheet-lift { translate: 0 var(--rise, -34%); scale: 1.02; transition: translate .47s cubic-bezier(.3, .7, .25, 1), scale .47s ease; }
+  /* 完全抽出来后：置顶，并轻轻落回到悬停位 */
+  .sheet.is-out { z-index: 9; filter: none; opacity: 1; scale: 1; }
+  .sheet.is-out .sheet-lift { translate: 0 -15%; scale: 1.12; transition: translate .44s cubic-bezier(.22, .72, .24, 1), scale .44s ease; }
+  .sheet.is-out .sheet-float { animation-play-state: paused; }
 }
 @keyframes sheetFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 
@@ -350,13 +348,13 @@ button { font: inherit; color: inherit; }
 
 .clip {
   position: absolute; left: 12.6%; top: 33%; width: 10%; height: auto; z-index: 7;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .2)); transform-origin: 50% 0;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .2)); transform-origin: 50% 0; pointer-events: none;
 }
 .sticker {
   position: absolute; right: 2%; top: 42%; width: 25%; z-index: 8; transform-origin: 50% 60%;
   rotate: 10deg; transition: rotate .5s cubic-bezier(.2, .8, .23, 1);
   animation: wobble 5.4s ease-in-out infinite;
-  translate: calc(var(--mx, 0) * 12px) calc(var(--my, 0) * 9px);
+  translate: calc(var(--mx, 0) * 12px) calc(var(--my, 0) * 9px); pointer-events: none;
 }
 .sticker svg { width: 100%; height: auto; overflow: visible; }
 .sticker .eyes { transform-box: fill-box; transform-origin: center; animation: blink-eye 6s infinite; }
@@ -364,7 +362,7 @@ button { font: inherit; color: inherit; }
 @keyframes wobble { 0%, 100% { rotate: 6deg; } 50% { rotate: 14deg; } }
 @keyframes blink-eye { 0%, 90%, 100% { scale: 1 1; } 93% { scale: 1 .12; } 96% { scale: 1 1; } }
 
-.glint { position: absolute; right: 15%; top: 43%; width: 9%; z-index: 9; opacity: .5; scale: .9; transition: opacity .6s, scale .6s; animation: twinkle 3.2s ease-in-out infinite; }
+.glint { position: absolute; right: 15%; top: 43%; width: 9%; z-index: 9; opacity: .5; scale: .9; transition: opacity .6s, scale .6s; animation: twinkle 3.2s ease-in-out infinite; pointer-events: none; }
 @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 
 .hint {
