@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<title>星云校园卡管理系统 · XM-DMW</title>
+<meta name="description" content="星云校园卡管理系统 —— 课程项目：Web 界面版 + C 语言核心版，修复启动批处理与文档排版。">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="projects.css">
+<script>
+  try {
+    var t = localStorage.getItem('xmd-theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body class="detail-page">
+
+<header class="site-head scrolled">
+  <a class="brand" href="../index.html" title="嘻嘻，XM-DMW在这！XMDMW 是我小学创的第一个游戏名：小魔大魔王的缩写。">
+    <img src="../assets/logo.svg" alt="" class="brand-badge" width="36" height="36">
+    <span>XM-DMW</span>
+  </a>
+  <nav class="site-nav" aria-label="页面导航">
+    <a href="../index.html#works">← 我的项目</a>
+    <a href="../index.html#signs">今日小签</a>
+    <a href="../index.html#business">业务</a>
+  </nav>
+  <div class="head-actions">
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色">
+      <span class="ico-sun" aria-hidden="true">☀</span><span class="ico-moon" aria-hidden="true">☾</span>
+    </button>
+    <a class="gh-pill" href="../index.html">← 主页</a>
+  </div>
+</header>
+
+<main class="detail-main">
+  <p class="sec-kicker">PROJECT 01 · COURSE PROJECT</p>
+  <h1 class="detail-title">星云校园卡管理系统</h1>
+  <p class="detail-sub">NEBULA CAMPUS CARD SYSTEM —— 信息系统设计课程项目，<b>Web 界面版 + C 语言核心版</b>，外加修复启动批处理与整套文档排版。</p>
+  <div class="badges">
+    <span class="badge blue">Python</span><span class="badge">C</span><span class="badge">批处理</span><span class="badge">文档排版</span>
+  </div>
+
+  <section class="detail-grid">
+    <article class="detail-card">
+      <h3>我做了什么</h3>
+      <ul>
+        <li>同时做出 <b>Web 界面版</b> 与 <b>C 语言核心版</b> 两套可运行的演示系统</li>
+        <li>修好启动批处理 <b>QiDong.bat</b> / <b>QiDongC.bat</b>：编码、参数转发、路径问题</li>
+        <li>把设计报告、答辩 PPT、演讲稿统一排版成一套提交包</li>
+      </ul>
+    </article>
+    <article class="detail-card">
+      <h3>交付清单</h3>
+      <ul>
+        <li>可运行演示系统（Web / C 双版本）</li>
+        <li>课程设计报告</li>
+        <li>答辩 PPT 与答辩演讲稿</li>
+        <li>整包 ZIP 提交物</li>
+      </ul>
+    </article>
+  </section>
+
+  <h2 class="detail-h2">交互小演示 · 校园卡余额</h2>
+  <p class="detail-lead">这是一个界面示意（数据只在本页，不会连接任何服务器）：点按钮体验一下「余额变动 + 流水记录」的感觉。</p>
+  <section class="demo" aria-label="校园卡余额演示">
+    <div class="cc" aria-hidden="true">
+      <div class="cc-top"><span>星云校园卡</span><span>DEMO</span></div>
+      <b class="cc-balance" id="cardBalance">¥ 100.00</b>
+      <div class="cc-num">0000 0000 0000 0000</div>
+    </div>
+    <div>
+      <p class="demo-note">点下面的按钮：充 ¥20 / 消费 ¥12 / 重置。</p>
+      <div class="demo-btns">
+        <button class="btn primary" id="topupBtn" type="button">充值 ¥20</button>
+        <button class="btn" id="payBtn" type="button">消费 ¥12</button>
+        <button class="btn" id="resetBtn" type="button">重置</button>
+      </div>
+      <ul class="demo-log" id="cardLog" aria-live="polite"><li>系统就绪 · 已载入演示卡片</li></ul>
+    </div>
+  </section>
+
+  <h2 class="detail-h2">修好的启动批处理</h2>
+  <p class="detail-lead">原来的双击启动会遇到中文乱码、参数传不进去、相对路径找错目录的问题。下面是我处理的三件事：</p>
+  <div class="detail-grid">
+    <article class="detail-card">
+      <h3><span class="num">01</span>编码</h3>
+      <p>统一控制台代码页，中文路径和提示不再变成乱码。</p>
+      <pre class="code">chcp 65001 &gt;nul</pre>
+    </article>
+    <article class="detail-card">
+      <h3><span class="num">02</span>参数转发</h3>
+      <p>让 <b>--Duankou</b> 之类的参数原样传给 Python / C 程序。</p>
+      <pre class="code">python "%~dp0main.py" %*</pre>
+    </article>
+    <article class="detail-card">
+      <h3><span class="num">03</span>路径</h3>
+      <p>不管从哪个目录双击，都先切回脚本所在目录，避免找不到文件。</p>
+      <pre class="code">cd /d "%~dp0"</pre>
+    </article>
+  </div>
+
+  <h2 class="detail-h2">文档排版</h2>
+  <ul class="checks">
+    <li><b>设计报告</b> —— 章节结构、表格、代码块、页眉页脚统一</li>
+    <li><b>答辩 PPT</b> —— 版式与配图统一，图文并茂</li>
+    <li><b>答辩演讲稿</b> —— 按页分段、时间分配表、现场演示清单</li>
+    <li><b>提交包</b> —— 文件命名与目录结构统一，直接打包提交</li>
+  </ul>
+
+  <p class="detail-foot">
+    <a class="next-link" href="gameboost.html">下一个项目 → TTTLs 战前优化</a>
+    <a class="btn" href="../index.html#works">← 返回我的项目</a>
+  </p>
+</main>
+
+<script src="projects.js" defer></script>
+</body>
+</html>
