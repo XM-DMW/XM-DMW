@@ -44,7 +44,26 @@
 <p align="center">
   XMDMW 是我小学创的第一个游戏的名字。<br>
   喜欢把想法做成能跑的东西：自动化、小工具，还有一点点逆向。<br>
-  写代码，也写点好玩的。
+  最近在折腾：<b>星云校园卡管理系统</b>、<b>TTTLs 战前优化</b>，还有自己的<b>校园跑小业务</b>。
+</p>
+
+<br>
+
+<h3 align="center">🚀 我的项目</h3>
+
+<div align="center">
+  <img src="https://cdn.jsdelivr.net/gh/XM-DMW/XM-DMW@main/assets/project-01.svg" width="48%" alt="星云校园卡管理系统 —— Web 界面版 + C 语言核心版，修复启动批处理与文档排版">
+  <img src="https://cdn.jsdelivr.net/gh/XM-DMW/XM-DMW@main/assets/project-02.svg" width="48%" alt="TTTLs 战前优化（TTTLs GAMEBOOST v2.0.2）—— Windows 游戏前清场与监控小工具">
+</div>
+
+<p align="center"><sub>课程项目 &amp; 自用小工具 · 源码暂未公开，想了解可以来 GitHub 找我聊</sub></p>
+
+<br>
+
+<h3 align="center">📣 校园跑业务</h3>
+
+<p align="center">
+  <a href="https://github.com/XM-DMW/XM-DMW/issues/new?title=%E6%A0%A1%E5%9B%AD%E8%B7%91%E5%92%A8%E8%AF%A2"><img src="https://cdn.jsdelivr.net/gh/XM-DMW/XM-DMW@main/assets/ad-campus-run.svg" width="100%" alt="校园跑业务：没空跑？不想跑？交给我。省时、省心、稳定、量大从优；来 GitHub 找我聊，提个 Issue 标题写「校园跑」。"></a>
 </p>
 
 <br>
