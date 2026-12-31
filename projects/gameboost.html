@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<title>TTTLs 战前优化 · XM-DMW</title>
+<meta name="description" content="TTTLs 战前优化（TTTLs GAMEBOOST v2.0.2）—— Windows 原生 WinForms 小工具：监控、FPS 估算、一键清场、启动游戏、还原电源。">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="projects.css">
+<script>
+  try {
+    var t = localStorage.getItem('xmd-theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body class="detail-page">
+
+<header class="site-head scrolled">
+  <a class="brand" href="../index.html" title="嘻嘻，XM-DMW在这！XMDMW 是我小学创的第一个游戏名：小魔大魔王的缩写。">
+    <img src="../assets/logo.svg" alt="" class="brand-badge" width="36" height="36">
+    <span>XM-DMW</span>
+  </a>
+  <nav class="site-nav" aria-label="页面导航">
+    <a href="../index.html#works">← 我的项目</a>
+    <a href="../index.html#signs">今日小签</a>
+    <a href="../index.html#business">业务</a>
+  </nav>
+  <div class="head-actions">
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色">
+      <span class="ico-sun" aria-hidden="true">☀</span><span class="ico-moon" aria-hidden="true">☾</span>
+    </button>
+    <a class="gh-pill" href="../index.html">← 主页</a>
+  </div>
+</header>
+
+<main class="detail-main">
+  <p class="sec-kicker">PROJECT 02 · DESKTOP TOOL</p>
+  <h1 class="detail-title">TTTLs 战前优化</h1>
+  <p class="detail-sub">TTTLs GAMEBOOST <b>v2.0.2</b> —— Windows 原生 WinForms 小工具：看一眼机器状态，点一下清场，再开游戏。</p>
+  <div class="badges">
+    <span class="badge blue">C#</span><span class="badge">WinForms</span><span class="badge">Windows</span><span class="badge">游戏优化</span>
+  </div>
+
+  <h2 class="detail-h2">交互演示 · 界面模拟</h2>
+  <p class="detail-lead">下面是网页里跑的界面模拟（模拟数据），点按钮看状态变化 —— <b>不会真的清理你的电脑</b>。</p>
+
+  <section class="gb" aria-label="TTTLs 战前优化界面演示">
+    <div class="gb-panel">
+      <div class="gb-top"><span>TTTLs 战前优化</span><small>v2.0.2</small></div>
+      <div class="gb-gauge">
+        <div class="gb-ring" style="--pct:72"><i><b id="gbFps">417</b><small>FPS</small></i></div>
+        <div class="gb-gauge-text">
+          <b>VALORANT · 竞技低画质</b>
+          <span>FPS 为估算值（估算非实测）<br>按当前分辨率与硬件给出区间</span>
+        </div>
+      </div>
+      <div class="gb-stats">
+        <div><small>CPU</small><b id="gbCpu">4%</b></div>
+        <div><small>内存</small><b id="gbMem">35%</b></div>
+        <div><small>显卡</small><b id="gbGpu">2%</b></div>
+      </div>
+      <div class="gb-status" id="gbStatus" aria-live="polite">未检测到游戏 · 预演就绪</div>
+      <div class="gb-btns">
+        <button class="primary" id="gbClear" type="button">一键清场</button>
+        <button id="gbDry" type="button">预演</button>
+        <button id="gbLaunch" type="button">启动游戏</button>
+        <button id="gbRestore" type="button">还原电源</button>
+      </div>
+    </div>
+    <div class="gb-side">
+      <p class="gb-note">这个工具的目标很简单：<b>开黑之前，别让一堆后台程序跟游戏抢资源。</b> 先扫一眼（预演），确认没问题再一键清场；清场后不会自动开游戏，要进游戏再点「启动游戏」。</p>
+      <ul class="checks" style="margin-top:14px">
+        <li><b>实时监控</b> —— CPU / 内存 / 显卡 约每秒刷新</li>
+        <li><b>FPS 估算</b> —— 标注为「竞技低画质 · 估算非实测」</li>
+        <li><b>一键清场</b> —— 关闭选定的用户态应用 + 切到高性能电源</li>
+        <li><b>预演</b> —— 只读扫描，只列清单，不结束进程</li>
+        <li><b>启动游戏</b> —— 单独按钮，打开启动器后可自动关掉工具窗口</li>
+        <li><b>还原电源</b> —— 一键回到优化前的电源计划</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2 class="detail-h2">功能一栏</h2>
+  <div class="detail-grid">
+    <article class="detail-card">
+      <h3>看状态</h3>
+      <p>FPS 预测卡、CPU / 内存 / 显卡实时数据、状态条（是否检测到游戏、可清理进程数、启动器是否就绪）。</p>
+    </article>
+    <article class="detail-card">
+      <h3>清场</h3>
+      <p>主按钮。清理选定的用户态应用、切换高性能电源；游戏已在运行时只清场并尝试设为 High 优先级。</p>
+    </article>
+    <article class="detail-card">
+      <h3>可回退</h3>
+      <p>改过电源计划会记录原方案，一键「还原电源」；日志目录可随时打开查看本次与历史日志。</p>
+    </article>
+  </div>
+
+  <p class="detail-foot">
+    <a class="next-link" href="campus-run.html">下一个 → 校园跑业务</a>
+    <a class="btn" href="../index.html#works">← 返回我的项目</a>
+  </p>
+</main>
+
+<script src="projects.js" defer></script>
+</body>
+</html>
