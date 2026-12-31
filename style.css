@@ -195,9 +195,9 @@ button { font: inherit; color: inherit; }
   transition: transform .62s cubic-bezier(.2, .8, .23, 1), translate .62s cubic-bezier(.2, .8, .23, 1), scale .55s cubic-bezier(.2, .8, .23, 1), opacity .35s ease, filter .35s ease;
   will-change: transform;
 }
-.sheet.s1 { --x: -58%; --y: 21%; --r: -12deg; --fx: -82%; --fy: 13%; --fr: -18deg; --rise: -55%; z-index: 1; }
-.sheet.s2 { --x: 0%;   --y: 6%;  --r: 2deg;   --fx: 0%;    --fy: 6%;  --fr: 1deg;   --rise: -31%; z-index: 2; }
-.sheet.s3 { --x: 58%;  --y: 22%; --r: 12deg;  --fx: 82%;   --fy: 14%; --fr: 18deg;  --rise: -57%; z-index: 1; }
+.sheet.s1 { --x: -58%; --y: 21%; --r: -12deg; --fx: -82%; --fy: 13%; --fr: -18deg; --rise: -41%; z-index: 1; }
+.sheet.s2 { --x: 0%;   --y: 6%;  --r: 2deg;   --fx: 0%;    --fy: 6%;  --fr: 1deg;   --rise: -30%; z-index: 2; }
+.sheet.s3 { --x: 58%;  --y: 22%; --r: 12deg;  --fx: 82%;   --fy: 14%; --fr: 18deg;  --rise: -42%; z-index: 1; }
 .sheet {
   transform: translate(calc(-50% + var(--x) + var(--mx, 0) * -10px), calc(var(--y) + var(--my, 0) * -7px)) rotate(var(--r));
 }
@@ -312,11 +312,10 @@ button { font: inherit; color: inherit; }
   .desk:hover .glint { opacity: 1; scale: 1.25; }
 
   .desk:hover .sheet:hover .sheet-float { animation-play-state: paused; }
-  /* 抽出：贴着文件夹里侧向上滑出来，这一阶段不提升 z-index，仍被 folder-front / 回形针挡着，不穿模 */
-  .sheet.is-pulling .sheet-lift { translate: 0 var(--rise, -34%); scale: 1.02; transition: translate .47s cubic-bezier(.3, .7, .25, 1), scale .47s ease; }
-  /* 完全抽出来后：置顶，并轻轻落回到悬停位 */
+  /* 连续的「抽出 → 置顶 → 落回」由 main.js 用 WAAPI 一次播完（中途不停顿、不回弹）。
+     下面两条给出终态，也作为减弱动态 / 不支持 WAAPI 时的兜底。 */
   .sheet.is-out { z-index: 9; filter: none; opacity: 1; scale: 1; }
-  .sheet.is-out .sheet-lift { translate: 0 -15%; scale: 1.12; transition: translate .44s cubic-bezier(.22, .72, .24, 1), scale .44s ease; }
+  .sheet.is-out .sheet-lift { translate: 0 -15%; scale: 1.12; }
   .sheet.is-out .sheet-float { animation-play-state: paused; }
 }
 @keyframes sheetFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
