@@ -30,18 +30,35 @@ pre.code { background: #0f172a; color: #dbe7ff; padding: 14px 16px; border-radiu
 .btn.primary:hover { background: #1d49d8; border-color: #1d49d8; }
 .next-link { color: var(--blue); font-weight: 800; text-decoration: none; }
 
-/* ---------- 星云校园卡 demo ---------- */
-.demo { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 24px; align-items: stretch; border: 1px solid var(--line); border-radius: 26px; padding: 22px; background: var(--card); }
-@media (max-width: 760px) { .demo { grid-template-columns: 1fr; } }
-.cc { border-radius: 22px; padding: 22px; background: linear-gradient(135deg, #4f86ff, #285bff 55%, #1636a8); color: #fff; display: flex; flex-direction: column; justify-content: space-between; min-height: 196px; box-shadow: 0 22px 50px -22px rgba(20, 50, 140, .6); }
-.cc-top { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .2em; font-weight: 700; opacity: .85; }
-.cc-balance { font-size: 42px; font-weight: 900; letter-spacing: -.02em; }
-.cc-num { font-size: 12px; letter-spacing: .28em; opacity: .7; }
-.demo-note { font-size: 13px; color: var(--hint); margin: 0 0 12px; }
-.demo-btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.demo-log { list-style: none; margin: 16px 0 0; padding: 0; max-height: 150px; overflow: auto; font-size: 13px; color: var(--hint); display: grid; gap: 6px; }
-.demo-log li { border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
-.demo-log b { color: var(--ink); }
+/* ---------- 星云校园卡 · 真实文件工作台入口 ---------- */
+.wb-cta {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 28px; align-items: center;
+  margin: 36px 0 8px; padding: 28px; border: 1px solid var(--line); border-radius: 28px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 10%, var(--card)), var(--card) 55%);
+  box-shadow: var(--shadow);
+}
+.wb-cta-kicker { margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: .24em; color: var(--blue); }
+.wb-cta h2 { margin: 0 0 12px; font-size: clamp(26px, 3.4vw, 40px); font-weight: 900; letter-spacing: -.03em; line-height: 1.1; }
+.wb-cta p { margin: 0; color: var(--hint); font-size: 15px; line-height: 1.8; }
+.wb-cta code { font-family: ui-monospace, Consolas, "Cascadia Code", monospace; font-size: .9em; padding: 2px 7px; border-radius: 7px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.wb-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 12px; }
+.wb-cta .wb-cta-note { font-size: 12.5px; line-height: 1.7; color: var(--hint); }
+.wb-cta-art { position: relative; min-height: 220px; }
+.wb-cta-file {
+  position: absolute; right: 8%; top: 1%; width: min(230px, 92%); padding: 18px 18px 16px;
+  border-radius: 20px; background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 24px 50px -26px rgba(20, 50, 140, .55); transform: rotate(5deg);
+}
+.wb-cta-file.ledger { left: 2%; right: auto; top: 48%; width: min(215px, 86%); transform: rotate(-5deg); background: #142b5c; color: #eaf2ff; border-color: #27457e; }
+.wb-cta-file span { display: block; font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--blue); text-transform: uppercase; }
+.wb-cta-file.ledger span { color: #8fb3ff; }
+.wb-cta-file b { display: block; margin: 10px 0 4px; font-size: 21px; font-weight: 900; letter-spacing: -.02em; }
+.wb-cta-file small { display: block; font-size: 12px; color: var(--hint); }
+.wb-cta-file.ledger small { color: #a9bde0; }
+@media (max-width: 760px) {
+  .wb-cta { grid-template-columns: 1fr; padding: 22px; }
+  .wb-cta-art { display: none; }
+}
 
 /* ---------- TTTLs 战前优化 demo ---------- */
 .gb { display: grid; grid-template-columns: minmax(300px, 430px) 1fr; gap: 24px; align-items: start; }
