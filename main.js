@@ -363,32 +363,75 @@
     });
   });
 
-  /* 文件夹卡片：先从口袋（folder-front / 回形针后面）向上抽出来，完全出来后再置顶并轻轻落回 */
+  /* 文件夹卡片：一次连贯的「从口袋抽出 → 越过口袋置顶 → 落回悬停位」。
+     WAAPI 单个动画播完：translate 用 Hermite 采样出的「过冲—回落」曲线（中途不停顿），
+     scale 单独单调到 1.12；卡片底边越过口袋上沿（.folder-front 顶边）时才加 .is-out 置顶。 */
   if (desk && window.matchMedia('(hover: hover)').matches) {
+    const DUR = 600, BACK = 420, TP = 0.40;
+    const lipY = () => { const r = desk.getBoundingClientRect(); return r.top + r.height * 0.42; };
+    /* 归一化位移曲线（一次连贯运动，顶部只瞬间折返、不停顿）：
+       t∈[0,TP]  从 0 冲到 ratio（pow 1.5 减速，抽出口袋）；
+       t∈[TP,1]  从 ratio 落回 1（pow 1.5 从快落到缓停），ratio = |--rise| / 15。 */
+    function pullTranslateKeyframes(ratio) {
+      const N = 40, kf = [];
+      for (let i = 0; i <= N; i++) {
+        const t = i / N; let p;
+        if (t <= TP) { const u = t / TP; p = ratio * (1 - Math.pow(1 - u, 1.5)); }
+        else { const s = (t - TP) / (1 - TP); p = 1 + (ratio - 1) * Math.pow(1 - s, 1.5); }
+        kf.push({ offset: +t.toFixed(4), translate: '0px ' + (-15 * p).toFixed(3) + '%' });
+      }
+      return kf;
+    }
     desk.querySelectorAll('.sheet').forEach((sheet) => {
-      let liftTimer = 0;
+      const lift = sheet.querySelector('.sheet-lift');
+      if (!lift || typeof lift.animate !== 'function') return;
+      let transAnim = null, scaleAnim = null, raf = 0;
+      const stopRaf = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+      const readNow = () => {
+        const cs = getComputedStyle(lift);
+        return {
+          t: cs.translate && cs.translate !== 'none' ? cs.translate : '0px 0px',
+          s: cs.scale && cs.scale !== 'none' ? cs.scale : '1'
+        };
+      };
+      const cancelAnims = () => {
+        if (transAnim) { transAnim.cancel(); transAnim = null; }
+        if (scaleAnim) { scaleAnim.cancel(); scaleAnim = null; }
+      };
       sheet.addEventListener('pointerenter', () => {
-        window.clearTimeout(liftTimer);
+        const now = readNow();
+        stopRaf(); cancelAnims();
         sheet.classList.remove('is-out');
-        if (reduced) { sheet.classList.remove('is-pulling'); sheet.classList.add('is-out'); return; }
-        sheet.classList.remove('is-pulling');
-        void sheet.offsetWidth; /* 让抽出动画从起点重新开始 */
-        sheet.classList.add('is-pulling');
-        liftTimer = window.setTimeout(() => {
-          if (!sheet.matches(':hover')) { sheet.classList.remove('is-pulling'); return; }
-          sheet.classList.remove('is-pulling');
-          sheet.classList.add('is-out');
-        }, 470);
+        if (reduced) { sheet.classList.add('is-out'); return; }
+        const risePct = Math.abs(parseFloat(getComputedStyle(sheet).getPropertyValue('--rise')) || 30);
+        const ratio = Math.max(1.3, risePct / 15);
+        transAnim = lift.animate(pullTranslateKeyframes(ratio), { duration: DUR, fill: 'forwards' });
+        scaleAnim = lift.animate([{ scale: now.s }, { scale: '1.12' }], { duration: DUR, fill: 'forwards', easing: 'cubic-bezier(.3, .7, .3, 1)' });
+        let out = false;
+        const tick = () => {
+          if (!out && lift.getBoundingClientRect().bottom <= lipY() + 2) { out = true; sheet.classList.add('is-out'); }
+          if (transAnim && transAnim.playState === 'running') raf = requestAnimationFrame(tick); else raf = 0;
+        };
+        raf = requestAnimationFrame(tick);
+        transAnim.finished.then(() => {
+          stopRaf();
+          if (!out) { out = true; sheet.classList.add('is-out'); }
+        }).catch(() => {});
       });
       sheet.addEventListener('pointerleave', () => {
-        window.clearTimeout(liftTimer);
-        sheet.classList.remove('is-pulling', 'is-out');
+        const now = readNow();
+        stopRaf(); cancelAnims();
+        sheet.classList.remove('is-out');
+        if (reduced) return;
+        const back = lift.animate(
+          [{ translate: now.t, scale: now.s }, { translate: '0px 0px', scale: '1' }],
+          { duration: BACK, easing: 'cubic-bezier(.3, .62, .36, 1)' }
+        );
+        back.finished.catch(() => {});
       });
     });
   }
 
-  /* 悬停抬起由 .is-pulling / .is-out 两个类驱动 .sheet-lift 的 CSS transition，
-     不再有回弹关键帧，也不再有 is-picking / is-picked 类。 */
   if (desk) {
     desk.addEventListener('click', (e) => {
       if (e.target && e.target.closest && e.target.closest('.sheet')) return;
