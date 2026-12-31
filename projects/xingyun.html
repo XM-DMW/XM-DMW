@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f6">
 <title>星云校园卡管理系统 · XM-DMW</title>
-<meta name="description" content="星云校园卡管理系统 —— 课程项目：Web 界面版 + C 语言核心版，修复启动批处理与文档排版。">
+<meta name="description" content="星云校园卡管理系统 —— 在浏览器里读写真实的 data.dat 与 liushui.json：查卡、充值、消费、挂失并写回文件。">
 <link rel="icon" href="../assets/logo.svg">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="projects.css">
@@ -26,8 +26,8 @@
   </a>
   <nav class="site-nav" aria-label="页面导航">
     <a href="../index.html#works">← 我的项目</a>
+    <a href="xingyun-file.html">真实工作台</a>
     <a href="../index.html#signs">今日小签</a>
-    <a href="../index.html#business">业务</a>
   </nav>
   <div class="head-actions">
     <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色">
@@ -44,6 +44,7 @@
   <div class="badges">
     <span class="badge blue">Python</span><span class="badge">C</span><span class="badge">批处理</span><span class="badge">文档排版</span>
   </div>
+  <p><a class="btn primary" href="xingyun-file.html">打开真实文件工作台 →</a></p>
 
   <section class="detail-grid">
     <article class="detail-card">
@@ -65,22 +66,20 @@
     </article>
   </section>
 
-  <h2 class="detail-h2">交互小演示 · 校园卡余额</h2>
-  <p class="detail-lead">这是一个界面示意（数据只在本页，不会连接任何服务器）：点按钮体验一下「余额变动 + 流水记录」的感觉。</p>
-  <section class="demo" aria-label="校园卡余额演示">
-    <div class="cc" aria-hidden="true">
-      <div class="cc-top"><span>星云校园卡</span><span>DEMO</span></div>
-      <b class="cc-balance" id="cardBalance">¥ 100.00</b>
-      <div class="cc-num">0000 0000 0000 0000</div>
-    </div>
-    <div>
-      <p class="demo-note">点下面的按钮：充 ¥20 / 消费 ¥12 / 重置。</p>
-      <div class="demo-btns">
-        <button class="btn primary" id="topupBtn" type="button">充值 ¥20</button>
-        <button class="btn" id="payBtn" type="button">消费 ¥12</button>
-        <button class="btn" id="resetBtn" type="button">重置</button>
+  <section class="wb-cta" aria-label="真实文件工作台入口">
+    <div class="wb-cta-copy">
+      <p class="wb-cta-kicker">LIVE · 真实文件交互</p>
+      <h2>这次，不是假余额。</h2>
+      <p>新的文件工作台会直接读取你电脑里的 <code>data.dat</code> 和 <code>liushui.json</code>：用户、校园卡、余额和每一笔流水都来自真实文件。充值、消费、挂失可以写回原文件，再启动本地系统确认结果。</p>
+      <div class="wb-cta-actions">
+        <a class="btn primary" href="xingyun-file.html">打开真实文件工作台 →</a>
+        <a class="btn" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">打开本机完整系统 ↗</a>
       </div>
-      <ul class="demo-log" id="cardLog" aria-live="polite"><li>系统就绪 · 已载入演示卡片</li></ul>
+      <p class="wb-cta-note">文件只在浏览器本地处理，不会上传；Chrome / Edge 桌面版可直接写回，其它浏览器可读取并下载副本。</p>
+    </div>
+    <div class="wb-cta-art" aria-hidden="true">
+      <div class="wb-cta-file"><span>data.dat</span><b>CARDDB2</b><small>真实用户 · 真实卡</small></div>
+      <div class="wb-cta-file ledger"><span>liushui.json</span><b>每一笔流水</b><small>充值 · 消费 · 余额</small></div>
     </div>
   </section>
 
