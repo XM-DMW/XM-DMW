@@ -195,9 +195,9 @@ button { font: inherit; color: inherit; }
   transition: transform .62s cubic-bezier(.2, .8, .23, 1), translate .62s cubic-bezier(.2, .8, .23, 1), scale .55s cubic-bezier(.2, .8, .23, 1), opacity .35s ease, filter .35s ease;
   will-change: transform;
 }
-.sheet.s1 { --x: -58%; --y: 21%; --r: -12deg; --fx: -82%; --fy: 13%; --fr: -18deg; z-index: 1; }
-.sheet.s2 { --x: 0%;   --y: 6%;  --r: 2deg;   --fx: 0%;   --fy: 6%;  --fr: 1deg;   z-index: 2; }
-.sheet.s3 { --x: 58%;  --y: 22%; --r: 12deg;  --fx: 82%;  --fy: 14%;  --fr: 18deg;  z-index: 1; }
+.sheet.s1 { --x: -58%; --y: 21%; --r: -12deg; --fx: -104%; --fy: 7%; --fr: -20deg; z-index: 1; }
+.sheet.s2 { --x: 0%;   --y: 6%;  --r: 2deg;   --fx: 0%;   --fy: 2%;  --fr: 1deg;   z-index: 2; }
+.sheet.s3 { --x: 58%;  --y: 22%; --r: 12deg;  --fx: 104%;  --fy: 8%;  --fr: 20deg;  z-index: 1; }
 .sheet {
   transform: translate(calc(-50% + var(--x) + var(--mx, 0) * -10px), calc(var(--y) + var(--my, 0) * -7px)) rotate(var(--r));
 }
@@ -298,11 +298,16 @@ button { font: inherit; color: inherit; }
   .desk:hover .floor { transform: scale(1.04); opacity: .9; }
   .desk:hover .folder-back { transform: translateY(7%) scale(.94); }
   .desk:hover .sheet { transform: translate(calc(-50% + var(--fx) + var(--mx, 0) * -16px), calc(var(--fy) + var(--my, 0) * -10px)) rotate(var(--fr)); }
+  /* 三张纸依次被“抽出来”：中 → 左 → 右，轻微错峰，一次性散开并浮起来 */
+  .desk:hover .sheet.s2 { transition-delay: 0s; }
+  .desk:hover .sheet.s1 { transition-delay: .07s; }
+  .desk:hover .sheet.s3 { transition-delay: .13s; }
   .desk:hover .sheet .sheet-float { animation: sheetFloat 4.8s ease-in-out infinite; }
   .desk:hover .sheet.s1 .sheet-float { animation-delay: -.2s; }
   .desk:hover .sheet.s2 .sheet-float { animation-delay: -1.5s; }
   .desk:hover .sheet.s3 .sheet-float { animation-delay: -2.6s; }
-  .desk:has(.sheet:hover) .sheet:not(:hover) { filter: blur(3px) saturate(.75); opacity: .48; scale: .93; }
+  /* 悬停某一张时，另外两张仍然清楚地散在旁边（只是轻微虚化），三张“抽出来”的扇形一直在 */
+  .desk:has(.sheet:hover) .sheet:not(:hover) { filter: blur(1.5px) saturate(.9); opacity: .68; scale: .96; }
   .desk:has(.sheet:hover) .sheet:not(:hover) .sheet-float { animation-play-state: paused; }
   .desk:has(.sheet:hover) .folder-front { filter: blur(1.2px); }
   .desk:has(.sheet:hover) .hint { opacity: .35; }
@@ -310,10 +315,10 @@ button { font: inherit; color: inherit; }
   .desk:hover .hint { translate: -8px -6px; }
   .desk:hover .glint { opacity: 1; scale: 1.25; }
 
-  /* 悬停单张纸：一次平滑抬到最前面。只做单调的抬起（不再“上→下→上”回弹），
+  /* 悬停单张纸：一次平滑“抽出来”到最前面（-15% / 1.12），单调过渡不回弹；
      抬起的是内层 .sheet-lift，按钮盒子留在原位，指针不会丢失 hover。 */
   .desk:hover .sheet:hover { z-index: 9; filter: none; opacity: 1; }
-  .desk:hover .sheet:hover .sheet-lift { translate: 0 -12%; scale: 1.1; }
+  .desk:hover .sheet:hover .sheet-lift { translate: 0 -15%; scale: 1.12; }
   .desk:hover .sheet:hover .sheet-float { animation-play-state: paused; }
 }
 @keyframes sheetFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
