@@ -1,6 +1,6 @@
 /* ============================================================
-   XM-DMW · My Portfolio — 交互脚本
-   鼠标视差 / 粒子 / 光标 / 打字机 / 滚动出现 / 3D 倾斜 / 小签 / 文件夹弹窗
+   XM-DMW · My Portfolio — 交互脚本（v2）
+   字体加载 / 主题 / 视差 / 粒子 / 光标 / 打字机 / 小恶魔眼睛 / 翻开小签 / 文件夹分类弹窗
    ============================================================ */
 (() => {
   'use strict';
@@ -72,14 +72,30 @@
     root.style.setProperty('--mx', nx.toFixed(3));
     root.style.setProperty('--my', ny.toFixed(3));
   }
+
+  /* ---------- 小恶魔眼睛：盯着鼠标 ---------- */
+  const stickerEl = document.getElementById('sticker');
+  const pupils = document.querySelectorAll('#sticker .pupil');
+
   window.addEventListener('pointermove', (e) => {
     pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
     if (!reduced) setParallax(e.clientX, e.clientY);
+
+    if (stickerEl && pupils.length) {
+      const r = stickerEl.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const dx = e.clientX - cx, dy = e.clientY - cy;
+      const d = Math.hypot(dx, dy) || 1;
+      const k = Math.min(1, d / 280);
+      const ox = (dx / d) * 3.6 * k, oy = (dy / d) * 2.8 * k;
+      pupils.forEach((p) => p.setAttribute('transform', 'translate(' + ox.toFixed(2) + ' ' + oy.toFixed(2) + ')'));
+    }
   }, { passive: true });
   root.addEventListener('pointerleave', () => {
     root.style.setProperty('--mx', '0');
     root.style.setProperty('--my', '0');
     pointer.active = false;
+    if (pupils.length) pupils.forEach((p) => p.setAttribute('transform', 'translate(0 0)'));
   });
 
   /* ---------- 磁吸光标 ---------- */
@@ -100,7 +116,7 @@
     })();
     document.addEventListener('pointerover', (e) => {
       const t = e.target;
-      ring.classList.toggle('grow', !!(t && t.closest && t.closest('a, button, .desk, .sign, .work, .ad')));
+      ring.classList.toggle('grow', !!(t && t.closest && t.closest('a, button, .desk, .work, .ad')));
     });
   }
 
@@ -225,36 +241,125 @@
     });
   });
 
-  /* ---------- 今日小签：点击抽签 ---------- */
-  const signs = Array.from(document.querySelectorAll('.sign'));
+  /* ============================================================
+     今日小签 —— 翻开卡片（节气 + 鸡汤），可换一批
+     ============================================================ */
+  const SIGN_POOL = [
+    { type: '节气', main: '立春', quote: '一年之计在于春，先把今天过好。' },
+    { type: '节气', main: '惊蛰', quote: '春雷一响，想做的事就该冒头了。' },
+    { type: '节气', main: '谷雨', quote: '雨生百谷，慢慢来，比较快。' },
+    { type: '节气', main: '夏至', quote: '白昼最长的一天，把热爱也拉长一点。' },
+    { type: '节气', main: '白露', quote: '露从今夜白，好事从今天开始。' },
+    { type: '节气', main: '霜降', quote: '叶子落了没关系，树还在长。' },
+    { type: '鸡汤', main: '慢慢来', quote: '慢慢来，比较快。' },
+    { type: '鸡汤', main: '别急', quote: '别急，你想要的，正在路上。' },
+    { type: '鸡汤', main: '今天', quote: '先把今天过好，明天会自己来。' },
+    { type: '鸡汤', main: '开始', quote: '你不需要很厉害才开始，但你需要开始才会很厉害。' },
+    { type: '鸡汤', main: '算数', quote: '认真做的事，都算数。' },
+    { type: '鸡汤', main: '行动', quote: '停止内耗，去行动。' },
+    { type: '鸡汤', main: '好运', quote: '所有的幸运，都是努力埋下的伏笔。' },
+    { type: '鸡汤', main: '发光', quote: '不用着急发光，先让自己发亮。' }
+  ];
+
+  const deckEl = document.getElementById('signDeck');
+  const dialogDeck = document.getElementById('dialogSigns');
   const signStatus = document.getElementById('signStatus');
-  signs.forEach((s) => {
-    s.addEventListener('click', () => {
-      const was = s.classList.contains('is-picked');
-      signs.forEach((x) => x.classList.remove('is-picked'));
-      if (was) {
-        if (signStatus) signStatus.textContent = '点一张小签试试 ✦';
-      } else {
-        s.classList.add('is-picked');
-        if (signStatus) signStatus.innerHTML = '今日签：<b>' + s.dataset.sign + '</b> ✦';
+  const shuffleBtn = document.getElementById('shuffleSigns');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function shuffled(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function pickDeck() { return shuffled(SIGN_POOL).slice(0, 3); }
+
+  function makeCard(item, idx) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'flip-card t' + (idx % 3);
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', item.type + '小签：' + item.main + '，点击翻开');
+    const small = item.main.length > 2 ? ' small' : '';
+    btn.innerHTML =
+      '<span class="flip-inner">' +
+      '<span class="flip-face flip-front">' +
+      '<span class="fc-top"><span>今日小签 · ' + esc(item.type) + '</span><span class="fc-num">0' + (idx + 1) + '</span></span>' +
+      '<span class="fc-main' + small + '">' + esc(item.main) + '</span>' +
+      '<span class="fc-sub">点击翻开 ↻</span>' +
+      '</span>' +
+      '<span class="flip-face flip-back">' +
+      '<span class="fc-top"><span>今日短语</span><span>✦</span></span>' +
+      '<span class="fc-quote">' + esc(item.quote) + '</span>' +
+      '<span class="fc-sign">— XM-DMW</span>' +
+      '</span>' +
+      '</span>';
+    btn.addEventListener('click', () => {
+      const on = btn.classList.toggle('is-flipped');
+      btn.setAttribute('aria-pressed', String(on));
+      if (signStatus) {
+        signStatus.innerHTML = on
+          ? '今日签：<b>' + esc(item.type) + ' · ' + esc(item.main) + '</b> ✦'
+          : '共 3 张 · 点一张翻开 ✦';
       }
     });
+    return btn;
+  }
+
+  function renderDeck() {
+    const deck = pickDeck();
+    [deckEl, dialogDeck].forEach((container) => {
+      if (!container) return;
+      container.innerHTML = '';
+      deck.forEach((item, i) => container.appendChild(makeCard(item, i)));
+    });
+    if (signStatus) signStatus.textContent = '共 3 张 · 点一张翻开 ✦';
+  }
+  if (deckEl || dialogDeck) renderDeck();
+  if (shuffleBtn) shuffleBtn.addEventListener('click', () => {
+    renderDeck();
+    if (signStatus) signStatus.textContent = '换了一批 · 点一张翻开 ✦';
   });
 
-  /* ---------- 文件夹 → 弹窗 ---------- */
-  const desk = document.getElementById('desk');
+  /* ============================================================
+     文件夹 → 按类目弹窗（左：项目 / 中：小签 / 右：校园跑）
+     ============================================================ */
+  const CATS = {
+    signs: ['今日小签', 'Daily Signs'],
+    works: ['我的项目', 'Selected Works'],
+    ad: ['校园跑业务', 'Side Quest']
+  };
   const dialog = document.getElementById('collection');
+  const colTitle = document.getElementById('colTitle');
   const colClose = document.getElementById('colClose');
-  if (desk && dialog) {
-    const open = () => {
-      if (dialog.open) return;
-      if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
-    };
-    desk.addEventListener('click', open);
-    desk.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
-    });
-    if (colClose) colClose.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  const desk = document.getElementById('desk');
+  const panels = Array.from(document.querySelectorAll('.col-panel'));
+
+  function openCat(cat) {
+    if (!dialog) return;
+    const meta = CATS[cat] || CATS.works;
+    if (colTitle) colTitle.innerHTML = meta[0] + ' <sub>' + meta[1] + '</sub>';
+    panels.forEach((p) => p.classList.toggle('active', p.dataset.panel === cat));
+    if (dialog.open) return;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
   }
+
+  document.querySelectorAll('.sheet[data-cat]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openCat(btn.dataset.cat);
+    });
+  });
+  if (desk) {
+    desk.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('.sheet')) return;
+      openCat('works');
+    });
+  }
+  if (colClose && dialog) colClose.addEventListener('click', () => dialog.close());
+  if (dialog) dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 })();
