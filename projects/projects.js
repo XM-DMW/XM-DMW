@@ -47,35 +47,6 @@
   }
 
   /* ============================================================
-     星云校园卡 · 余额演示（纯前端模拟）
-     ============================================================ */
-  const balEl = document.getElementById('cardBalance');
-  const logEl = document.getElementById('cardLog');
-  if (balEl) {
-    let balance = 100;
-    const fmt = (v) => '¥ ' + v.toFixed(2);
-    const render = () => { balEl.textContent = fmt(balance); };
-    const addLog = (html) => {
-      if (!logEl) return;
-      const li = document.createElement('li');
-      li.innerHTML = html;
-      logEl.prepend(li);
-      while (logEl.children.length > 8) logEl.removeChild(logEl.lastChild);
-    };
-    render();
-    document.getElementById('topupBtn')?.addEventListener('click', () => {
-      balance += 20; render(); addLog('充值 <b>+¥20.00</b> · 余额 ' + fmt(balance));
-    });
-    document.getElementById('payBtn')?.addEventListener('click', () => {
-      if (balance >= 12) { balance -= 12; render(); addLog('消费 <b>−¥12.00</b> · 余额 ' + fmt(balance)); }
-      else addLog('余额不足，充值后再试 · 余额 ' + fmt(balance));
-    });
-    document.getElementById('resetBtn')?.addEventListener('click', () => {
-      balance = 100; render(); addLog('已重置演示卡片 · 余额 ' + fmt(balance));
-    });
-  }
-
-  /* ============================================================
      TTTLs 战前优化 · 界面模拟演示（不会动你的电脑）
      ============================================================ */
   const gbFps = document.getElementById('gbFps');
@@ -110,6 +81,16 @@
     document.getElementById('gbRestore')?.addEventListener('click', () => {
       gbFps.textContent = '417'; stats(4, 35, 2); setPct(72);
       setStatus('已还原到优化前的电源方案（演示）。');
+    });
+  }
+
+  /* ---------- 离线兜底：GitHub Pages 偶发连接失败时用缓存打开 ---------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      try {
+        const scope = new URL('../', window.location.href).href;
+        navigator.serviceWorker.register('../sw.js', { scope }).catch(() => {});
+      } catch (e) {}
     });
   }
 })();
