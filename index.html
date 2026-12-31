@@ -65,42 +65,54 @@
       <!-- 三张可交互的纸：左=我的项目 / 中=今日小签 / 右=校园跑业务 -->
       <div class="sheets">
         <button class="sheet s1" type="button" data-cat="works" aria-label="我的项目 · Projects">
-          <span class="sheet-in paper">
-            <span class="row"><b>PROJECTS</b><span>01</span></span>
-            <span class="sheet-art">
-              <i class="art-block art-blue"></i>
-              <i class="art-block art-ink"></i>
+          <span class="sheet-lift">
+            <span class="sheet-float">
+              <span class="sheet-in paper">
+                <span class="row"><b>PROJECTS</b><span>01</span></span>
+                <span class="sheet-art">
+                  <i class="art-block art-blue"></i>
+                  <i class="art-block art-ink"></i>
+                </span>
+                <span class="bar w80"></span>
+                <span class="bar w60"></span>
+                <span class="bar w70"></span>
+              </span>
+              <span class="cap"><b>我的项目</b><i>Projects</i></span>
             </span>
-            <span class="bar w80"></span>
-            <span class="bar w60"></span>
-            <span class="bar w70"></span>
           </span>
-          <span class="cap"><b>我的项目</b><i>Projects</i></span>
         </button>
 
         <button class="sheet s2" type="button" data-cat="signs" aria-label="今日小签 · Daily Signs">
-          <span class="sheet-in cover">
-            <span class="row"><span>SELECTED</span><span>2026</span></span>
-            <span class="cover-xm">今日小签</span>
-            <span class="cover-sub">DAILY SIGNS</span>
-            <span class="cover-line"></span>
-            <span class="row foot"><span>XM-DMW</span><span>XMDMW</span></span>
+          <span class="sheet-lift">
+            <span class="sheet-float">
+              <span class="sheet-in cover">
+                <span class="row"><span>SELECTED</span><span>2026</span></span>
+                <span class="cover-xm">今日小签</span>
+                <span class="cover-sub">DAILY SIGNS</span>
+                <span class="cover-line"></span>
+                <span class="row foot"><span>XM-DMW</span><span>XMDMW</span></span>
+              </span>
+              <span class="cap"><b>今日小签</b><i>Daily Signs</i></span>
+            </span>
           </span>
-          <span class="cap"><b>今日小签</b><i>Daily Signs</i></span>
         </button>
 
         <button class="sheet s3" type="button" data-cat="ad" aria-label="校园跑业务 · Side Quest">
-          <span class="sheet-in paper">
-            <span class="row"><b>SIDE QUEST</b><span>03</span></span>
-            <span class="sheet-art">
-              <i class="art-pill"></i>
-              <i class="art-run"></i>
+          <span class="sheet-lift">
+            <span class="sheet-float">
+              <span class="sheet-in paper">
+                <span class="row"><b>SIDE QUEST</b><span>03</span></span>
+                <span class="sheet-art">
+                  <i class="art-pill"></i>
+                  <i class="art-run"></i>
+                </span>
+                <span class="bar w80"></span>
+                <span class="bar w66"></span>
+                <span class="bar w74"></span>
+              </span>
+              <span class="cap"><b>校园跑业务</b><i>Side Quest</i></span>
             </span>
-            <span class="bar w80"></span>
-            <span class="bar w66"></span>
-            <span class="bar w74"></span>
           </span>
-          <span class="cap"><b>校园跑业务</b><i>Side Quest</i></span>
         </button>
       </div>
 
@@ -165,7 +177,7 @@
   <div class="signs-head">
     <p class="sec-kicker reveal">DAILY SIGNS</p>
     <h2 class="sec-title reveal">今日小签</h2>
-    <p class="sec-sub reveal">点一下翻开 —— 不只有节气，还有一点点鸡汤。</p>
+    <p class="sec-sub reveal">点一下翻开 —— 有节气，有鸡汤，还有一句小反问。</p>
   </div>
 
   <div class="flip-deck" id="signDeck" aria-live="polite"></div>
@@ -205,9 +217,9 @@
   <p class="sec-sub reveal">两个最近在做的项目 —— 课程项目 &amp; 自用小工具。</p>
 
   <div class="works-grid">
-    <a class="tilt work reveal work-link" href="projects/xingyun.html" aria-label="打开项目页：星云校园卡管理系统">
-      <img src="assets/project-01.svg" alt="星云校园卡管理系统 —— Web 界面版 + C 语言核心版，修复启动批处理与文档排版">
-      <span class="work-hint" aria-hidden="true">打开项目页 ↗</span>
+    <a class="tilt work reveal work-link" href="projects/xingyun-file.html" aria-label="打开真实文件工作台：星云校园卡管理系统">
+      <img src="assets/project-01.svg" alt="星云校园卡管理系统 —— 在网页里读写真实的 data.dat 与 liushui.json">
+      <span class="work-hint" aria-hidden="true">打开真实文件工作台 ↗</span>
     </a>
     <a class="tilt work reveal work-link" href="projects/gameboost.html" aria-label="打开项目页：TTTLs 战前优化">
       <img src="assets/project-02.svg" alt="TTTLs 战前优化（TTTLs GAMEBOOST v2.0.2）—— Windows 游戏前清场与监控小工具">
@@ -255,9 +267,9 @@
   </section>
 
   <section class="col-panel" data-panel="works">
-    <p class="col-lead">两个最近在做的项目 —— 课程项目 &amp; 自用小工具。</p>
+    <p class="col-lead">两个最近在做的项目 —— 校园卡可以真的读写文件，GameBoost 可以预演优化。</p>
     <div class="col-grid two">
-      <figure><a href="projects/xingyun.html"><img src="assets/project-01.svg" alt="星云校园卡管理系统"></a><figcaption><a href="projects/xingyun.html">星云校园卡管理系统 · 课程项目 → 点开</a></figcaption></figure>
+      <figure><a href="projects/xingyun-file.html"><img src="assets/project-01.svg" alt="星云校园卡管理系统 · 真实文件工作台"></a><figcaption><a href="projects/xingyun-file.html">星云校园卡管理系统 · 真实文件工作台 → 点开</a></figcaption></figure>
       <figure><a href="projects/gameboost.html"><img src="assets/project-02.svg" alt="TTTLs 战前优化"></a><figcaption><a href="projects/gameboost.html">TTTLs 战前优化 · TTTLs GAMEBOOST v2.0.2 → 点开</a></figcaption></figure>
     </div>
   </section>
