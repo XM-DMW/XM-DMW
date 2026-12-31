@@ -1,0 +1,6 @@
+# 本地预览产物（不进仓库，GitHub 上用 CDN 地址）
+preview/
+__pycache__/
+ANTIGRAVITY_PROMPT.md
+Thumbs.db
+.DS_Store
