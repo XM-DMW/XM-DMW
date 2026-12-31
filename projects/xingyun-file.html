@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<title>真实文件工作台 · 星云校园卡 · XM-DMW</title>
+<meta name="description" content="把星云校园卡系统的 data.dat 与 liushui.json 接进网页：查看用户、校园卡和流水，办理充值、消费、挂失，并把修改写回你自己的文件。文件不会上传。">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="projects.css">
+<link rel="stylesheet" href="xingyun-file.css">
+<script>
+  try {
+    var t = localStorage.getItem('xmd-theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body class="detail-page wb-page">
+
+<header class="site-head scrolled">
+  <a class="brand" href="../index.html" title="嘻嘻，XM-DMW在这！XMDMW 是我小学创的第一个游戏名：小魔大魔王的缩写。">
+    <img src="../assets/logo.svg" alt="" class="brand-badge" width="36" height="36">
+    <span>XM-DMW</span>
+  </a>
+  <nav class="site-nav" aria-label="页面导航">
+    <a href="../index.html#works">← 我的项目</a>
+    <a href="xingyun.html">项目详情</a>
+    <a href="../index.html#signs">今日小签</a>
+  </nav>
+  <div class="head-actions">
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色">
+      <span class="ico-sun" aria-hidden="true">☀</span><span class="ico-moon" aria-hidden="true">☾</span>
+    </button>
+    <a class="gh-pill" href="../index.html">← 主页</a>
+  </div>
+</header>
+
+<main class="detail-main wb-main">
+  <section class="wb-hero">
+    <div class="wb-hero-copy">
+      <p class="sec-kicker">PROJECT 01 · LOCAL FILE WORKBENCH</p>
+      <h1 class="wb-title">把校园卡数据<br><span>真正接进网页。</span></h1>
+      <p class="wb-sub">选择你的 <code>Web界面版</code> 文件夹，读取真实的 <code>data.dat</code> 与 <code>liushui.json</code>：查用户、看余额、充值、消费、挂失，再把修改写回原文件。文件只在你自己的电脑上处理，<b>不会上传</b>。</p>
+      <div class="wb-hero-actions">
+        <button class="btn primary wb-big" id="heroOpenDir" type="button">打开我的 Web界面版 文件夹 →</button>
+        <button class="btn wb-big" id="heroSample" type="button">先用示例看看</button>
+      </div>
+      <p class="wb-support" id="supportNote">正在检查浏览器支持情况……</p>
+    </div>
+
+    <aside class="wb-hero-art" aria-hidden="true">
+      <div class="wb-file wb-file-data">
+        <span class="wb-file-tag">BINARY</span>
+        <b>data.dat</b>
+        <span>CARDDB2 · 用户 / 校园卡</span>
+        <i></i>
+      </div>
+      <div class="wb-file wb-file-ledger">
+        <span class="wb-file-tag">JSON</span>
+        <b>liushui.json</b>
+        <span>充值 / 消费 / 余额</span>
+        <i></i>
+      </div>
+      <div class="wb-terminal">
+        <span><em></em> local only</span>
+        <b>0 次上传</b>
+        <code>file → browser → file</code>
+      </div>
+    </aside>
+  </section>
+
+  <section class="panel wb-connect" id="connect">
+    <div class="wb-connect-head">
+      <div>
+        <p class="ws-kicker">STEP 01</p>
+        <h2>连接我的文件</h2>
+        <p>选文件夹最快；也可以单独选两个文件，或直接把它们拖进来。</p>
+      </div>
+      <button class="btn" id="pickDirBtn" type="button">选择文件夹</button>
+    </div>
+
+    <div class="wb-drop" id="dropzone">
+      <svg class="wb-drop-icon" viewBox="0 0 64 52" aria-hidden="true">
+        <path d="M5 13a5 5 0 0 1 5-5h15l6 7h23a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5Z" fill="currentColor" opacity=".16"/>
+        <path d="M5 13a5 5 0 0 1 5-5h15l6 7h23a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M5 22h54" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M24 34h16m-8-6v12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <div class="wb-drop-copy">
+        <b>把 <code>data.dat</code> 和 <code>liushui.json</code> 拖到这里</b>
+        <span>它们就在 <code>演示系统\Web界面版</code> 里，文件名保持不变</span>
+      </div>
+      <div class="wb-drop-buttons">
+        <button class="btn" id="pickDataBtn" type="button">单独选 data.dat</button>
+        <button class="btn" id="pickLedgerBtn" type="button">单独选 liushui.json</button>
+      </div>
+      <input id="dataInput" type="file" accept=".dat,application/octet-stream" hidden>
+      <input id="ledgerInput" type="file" accept=".json,application/json" hidden>
+    </div>
+
+    <div class="wb-file-row" id="fileChips">
+      <div class="wb-file-chip" id="chipData"><i></i><div><b>data.dat</b><span>尚未连接</span></div></div>
+      <div class="wb-file-chip" id="chipLedger"><i></i><div><b>liushui.json</b><span>尚未连接</span></div></div>
+      <button class="wb-link" id="changeFilesBtn" type="button" hidden>换一组文件</button>
+    </div>
+    <p class="wb-msg" id="loadMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="wb-workspace" id="workspace" hidden>
+    <div class="wb-ws-head">
+      <div>
+        <p class="ws-kicker">STEP 02 · WORKSPACE</p>
+        <h2>数据工作台</h2>
+        <p class="wb-ws-sub" id="wsSub">所有操作先在页面里暂存，确认后再写回你的文件。</p>
+      </div>
+      <div class="wb-ws-actions no-print">
+        <span class="wb-dirty" id="dirtyBadge" hidden>● 有未保存修改</span>
+        <button class="btn" id="discardBtn" type="button">撤销修改</button>
+        <button class="btn" id="downloadBtn" type="button">下载副本</button>
+        <button class="btn primary" id="saveBtn" type="button">保存到我的文件</button>
+      </div>
+    </div>
+
+    <div class="wb-stats" id="stats"></div>
+    <div class="wb-banner" id="dateBanner" role="status"></div>
+
+    <div class="wb-grid">
+      <section class="panel wb-cards" aria-labelledby="cardsTitle">
+        <div class="wb-panel-head">
+          <div>
+            <h3 id="cardsTitle">用户与校园卡</h3>
+            <p id="cardsCount">—</p>
+          </div>
+          <input class="wb-search" id="userSearch" type="search" placeholder="搜姓名 / 账号 / 卡号" autocomplete="off" aria-label="搜索用户或校园卡">
+        </div>
+        <div class="wb-filters" id="userFilters" role="group" aria-label="筛选用户">
+          <button type="button" data-filter="all" class="on">全部</button>
+          <button type="button" data-filter="student">学生</button>
+          <button type="button" data-filter="normal">正常卡</button>
+          <button type="button" data-filter="lost">挂失</button>
+          <button type="button" data-filter="nocard">未开卡</button>
+        </div>
+        <div class="wb-table-wrap">
+          <table class="wb-table">
+            <thead><tr><th>用户</th><th>角色</th><th>校园卡</th><th>余额</th><th>状态</th><th></th></tr></thead>
+            <tbody id="cardsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel wb-ops" aria-labelledby="opsTitle">
+        <div class="wb-panel-head">
+          <div>
+            <h3 id="opsTitle">业务办理</h3>
+            <p>先在左边选一张卡，再操作。</p>
+          </div>
+        </div>
+        <div class="wb-empty" id="opsEmpty">还没有选卡。点左边任意一张校园卡的「办理」开始。</div>
+        <div id="opsBody" hidden>
+          <div class="wb-mini-card" id="miniCard"></div>
+          <div class="wb-optabs" id="opTabs" role="tablist" aria-label="业务类型">
+            <button type="button" role="tab" data-op="recharge" class="on" aria-selected="true">充值</button>
+            <button type="button" role="tab" data-op="spend" aria-selected="false">消费</button>
+            <button type="button" role="tab" data-op="lost" aria-selected="false">挂失 / 解挂</button>
+          </div>
+          <form class="wb-opform" id="opForm" novalidate>
+            <div class="wb-op-pane" data-pane="recharge">
+              <label>充值金额（元）
+                <input id="rechargeAmount" inputmode="decimal" autocomplete="off" placeholder="50.00">
+              </label>
+              <label>支付方式
+                <select id="rechargeMethod">
+                  <option>微信支付</option><option>支付宝</option><option>银行卡</option><option>校园充值机</option>
+                </select>
+              </label>
+            </div>
+            <div class="wb-op-pane" data-pane="spend" hidden>
+              <label>消费金额（元）
+                <input id="spendAmount" inputmode="decimal" autocomplete="off" placeholder="12.00">
+              </label>
+              <label>消费商户
+                <select id="spendMerchant">
+                  <option data-cat="餐饮">学苑食堂</option>
+                  <option data-cat="超市">云选超市</option>
+                  <option data-cat="交通">校园巴士</option>
+                  <option data-cat="图书文印">图书馆打印</option>
+                  <option data-cat="生活缴费">宿舍水电</option>
+                  <option data-cat="餐饮">云选咖啡</option>
+                  <option data-cat="其他">其他校园商户</option>
+                </select>
+              </label>
+              <p class="wb-hint" id="spendMeta">分类：餐饮</p>
+            </div>
+            <div class="wb-op-pane" data-pane="lost" hidden>
+              <p class="wb-hint" id="lostText"></p>
+            </div>
+            <button class="btn primary wb-apply" id="applyBtn" type="submit">加入待保存修改</button>
+          </form>
+          <p class="wb-msg" id="opMsg" role="status" aria-live="polite"></p>
+          <div class="wb-pending" id="pendingBox" hidden>
+            <div class="wb-pending-head"><b>待保存的修改 <span id="changeCount">0</span></b><button id="clearPendingBtn" type="button">全部撤销</button></div>
+            <ul id="pendingList"></ul>
+          </div>
+          <p class="wb-warn">修改先暂存在页面里，点「保存到我的文件」才会写盘。写盘前请先关闭本地服务，避免服务内存里的旧数据覆盖；保存后重新运行 <code>QiDong.bat</code> 查看。</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel wb-ledger" aria-labelledby="ledgerTitle">
+      <div class="wb-panel-head">
+        <div>
+          <h3 id="ledgerTitle">交易流水</h3>
+          <p id="ledgerCount">—</p>
+        </div>
+        <div class="wb-ledger-tools">
+          <input class="wb-search" id="ledgerSearch" type="search" placeholder="搜姓名 / 卡号 / 商户" autocomplete="off" aria-label="搜索流水">
+          <select id="ledgerType" aria-label="按类型筛选流水">
+            <option value="all">全部类型</option>
+            <option value="ChongZhi">充值</option>
+            <option value="XiaoFei">消费</option>
+          </select>
+        </div>
+      </div>
+      <div class="wb-table-wrap wb-ledger-wrap">
+        <table class="wb-table wb-ledger-table">
+          <thead><tr><th>时间</th><th>用户 / 卡号</th><th>类型</th><th>金额</th><th>余额</th><th>商户 / 分类</th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+      <button class="wb-more" id="moreLedger" type="button" hidden>加载更多 ↓</button>
+      <p class="wb-empty" id="ledgerEmpty" hidden>还没有流水，或没有符合筛选条件的记录。</p>
+    </section>
+  </section>
+
+  <section class="panel wb-local">
+    <div>
+      <p class="ws-kicker">LOCAL APP</p>
+      <h2>想用完整的登录界面？</h2>
+      <p>真实系统仍可从本机启动：先双击 <code>演示系统\Web界面版\QiDong.bat</code>，再打开 <code>http://127.0.0.1:8765</code>。在本页写回数据后，重新启动服务就能看到变化。也可以在网站目录双击 <code>YuLan.bat</code> 本地预览本页。</p>
+    </div>
+    <div class="wb-local-actions">
+      <a class="btn primary" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">打开本机完整系统 ↗</a>
+      <a class="btn" href="xingyun.html">看项目详情 →</a>
+    </div>
+  </section>
+
+  <p class="detail-foot">
+    <a class="btn" href="../index.html#works">← 返回我的项目</a>
+    <a class="next-link" href="gameboost.html">下一个项目 → TTTLs 战前优化</a>
+  </p>
+</main>
+
+<div class="wb-dock" id="saveDock" hidden>
+  <span>有未保存的修改</span>
+  <button type="button" class="wb-dock-ghost" id="dockDiscardBtn">撤销</button>
+  <button type="button" class="wb-dock-save" id="dockSaveBtn">保存到我的文件</button>
+</div>
+
+<script src="xingyun-core.js" defer></script>
+<script src="projects.js" defer></script>
+<script src="xingyun-file.js" defer></script>
+</body>
+</html>
