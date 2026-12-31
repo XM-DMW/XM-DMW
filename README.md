@@ -60,7 +60,7 @@
   <img src="https://cdn.jsdelivr.net/gh/XM-DMW/XM-DMW@main/assets/project-02.svg" width="48%" alt="TTTLs 战前优化（TTTLs GAMEBOOST v2.0.2）—— Windows 游戏前清场与监控小工具">
 </div>
 
-<p align="center"><sub>点开星云校园卡项目，可以直接在浏览器里读写 data.dat 与 liushui.json · 源码暂未公开，想了解可以来 GitHub 找我聊</sub></p>
+<p align="center"><sub>点开星云校园卡项目，可以直接在浏览器里读写 data.dat 与 liushui.json · 源码已开源：<a href="https://github.com/XM-DMW/xingyun-campus-card">XM-DMW/xingyun-campus-card</a></sub></p>
 
 <br>
 
