@@ -48,10 +48,12 @@ try {
             $body = @{ name = $user; description = 'XM-DMW · My Portfolio'; private = $false; has_issues = $true; has_wiki = $false } | ConvertTo-Json
             Invoke-RestMethod -Method Post -Uri 'https://api.github.com/user/repos' -Headers $h -Body $body -ContentType 'application/json' -TimeoutSec 20 | Out-Null
         }
-        git -c http.extraheader="AUTHORIZATION: bearer $Token" push -u origin main
+        git -c http.version=HTTP/1.1 -c http.extraheader="AUTHORIZATION: bearer $Token" push -u origin main
     } else {
         Write-Host '首次推送会用 Git Credential Manager 弹出浏览器登录（登录 XM-DMW）…'
-        git push -u origin main
+        # 本机 Git/curl 走 HTTP/2 时偶尔会被 GitHub 直接断开（Empty reply from server），
+        # 强制 HTTP/1.1 可以正常推送；只是传输层设置，不改变提交内容。
+        git -c http.version=HTTP/1.1 push -u origin main
     }
     Write-Host ''
     Write-Host "完成：https://github.com/$user"
