@@ -8,6 +8,32 @@
   const root = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- 字体：从仓库的 fonts-b64.json 动态注册（仓库没有二进制字体文件） ---------- */
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const len = bin.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+  (async function loadFonts() {
+    try {
+      const res = await fetch('assets/fonts/fonts-b64.json');
+      if (!res.ok) return;
+      const map = await res.json();
+      const list = [
+        ['DM Sans', map['dm-sans.woff2'], { weight: '100 1000', style: 'normal' }],
+        ['Caveat', map['caveat-700-subset.ttf'], { weight: '700', style: 'normal' }]
+      ];
+      for (const [family, b64, desc] of list) {
+        if (!b64) continue;
+        const face = new FontFace(family, b64ToBytes(b64), desc);
+        await face.load();
+        document.fonts.add(face);
+      }
+    } catch (e) { /* 字体加载失败时退回系统字体 */ }
+  })();
+
   /* ---------- 主题切换 ---------- */
   const themeBtn = document.getElementById('themeToggle');
   const metaTheme = document.querySelector('meta[name="theme-color"]');
