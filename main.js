@@ -242,7 +242,8 @@
   });
 
   /* ============================================================
-     今日小签 —— 翻开卡片（节气 + 鸡汤），可换一批
+     今日小签 —— 翻开卡片（节气 + 正能量鸡汤 + 励志小反问），可换一批
+     每一批固定三张、各一张：01 节气（蓝）/ 02 鸡汤（黄）/ 03 反问（橙）
      ============================================================ */
   const SIGN_POOL = [
     { type: '节气', main: '立春', quote: '一年之计在于春，先把今天过好。' },
@@ -258,8 +259,17 @@
     { type: '鸡汤', main: '算数', quote: '认真做的事，都算数。' },
     { type: '鸡汤', main: '行动', quote: '停止内耗，去行动。' },
     { type: '鸡汤', main: '好运', quote: '所有的幸运，都是努力埋下的伏笔。' },
-    { type: '鸡汤', main: '发光', quote: '不用着急发光，先让自己发亮。' }
+    { type: '鸡汤', main: '发光', quote: '不用着急发光，先让自己发亮。' },
+    { type: '反问', main: '眼保健操', quote: '你还记得眼保健操怎么做嘛？现在，来一节？' },
+    { type: '反问', main: '夸自己', quote: '今天，你夸过自己一次吗？' },
+    { type: '反问', main: '深呼吸', quote: '忙到现在，要不要先深呼吸三次？' },
+    { type: '反问', main: '看天空', quote: '今天，你抬头看过天空吗？' },
+    { type: '反问', main: '打电话', quote: '上次给家里打电话，是什么时候？' },
+    { type: '反问', main: '喝够水', quote: '今天，你喝够水了吗？' },
+    { type: '反问', main: '早一点睡', quote: '今晚，能不能早一点睡？' },
+    { type: '反问', main: '站起来', quote: '坐了一整天，要不要站起来走两步？' }
   ];
+  const SIGN_TYPES = ['节气', '鸡汤', '反问'];
 
   const deckEl = document.getElementById('signDeck');
   const dialogDeck = document.getElementById('dialogSigns');
@@ -267,15 +277,12 @@
   const shuffleBtn = document.getElementById('shuffleSigns');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  function shuffled(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
+  function pickOne(type) {
+    const pool = SIGN_POOL.filter((item) => item.type === type);
+    return pool[Math.floor(Math.random() * pool.length)];
   }
-  function pickDeck() { return shuffled(SIGN_POOL).slice(0, 3); }
+  /* 固定 3 张：一张节气、一张正能量鸡汤、一张励志小反问（各自随机抽一条） */
+  function pickDeck() { return SIGN_TYPES.map(pickOne); }
 
   function makeCard(item, idx) {
     const btn = document.createElement('button');
@@ -283,17 +290,18 @@
     btn.className = 'flip-card t' + (idx % 3);
     btn.setAttribute('aria-pressed', 'false');
     btn.setAttribute('aria-label', item.type + '小签：' + item.main + '，点击翻开');
-    const small = item.main.length > 2 ? ' small' : '';
+    const len = item.main.length;
+    const size = len <= 2 ? '' : (len === 3 ? ' len3' : (len === 4 ? ' len4' : ' len5'));
     btn.innerHTML =
       '<span class="flip-inner">' +
       '<span class="flip-face flip-front">' +
       '<span class="fc-top"><span>今日小签 · ' + esc(item.type) + '</span><span class="fc-num">0' + (idx + 1) + '</span></span>' +
-      '<span class="fc-main' + small + '">' + esc(item.main) + '</span>' +
+      '<span class="fc-main' + size + '">' + esc(item.main) + '</span>' +
       '<span class="fc-sub">点击翻开 ↻</span>' +
       '</span>' +
       '<span class="flip-face flip-back">' +
-      '<span class="fc-top"><span>今日短语</span><span>✦</span></span>' +
-      '<span class="fc-quote">' + esc(item.quote) + '</span>' +
+      '<span class="fc-top"><span>' + esc(item.type) + ' · ' + esc(item.main) + '</span><span>✦</span></span>' +
+      '<span class="fc-quote-wrap"><span class="fc-quote">' + esc(item.quote) + '</span></span>' +
       '<span class="fc-sign">— XM-DMW</span>' +
       '</span>' +
       '</span>';
@@ -354,6 +362,9 @@
       openCat(btn.dataset.cat);
     });
   });
+
+  /* 纸张悬停抬起由纯 CSS 完成（.sheet-lift 单次平滑过渡，不再有回弹关键帧，
+     也不再需要 JS 切换 is-picking / is-picked 类）。 */
   if (desk) {
     desk.addEventListener('click', (e) => {
       if (e.target && e.target.closest && e.target.closest('.sheet')) return;
@@ -362,4 +373,11 @@
   }
   if (colClose && dialog) colClose.addEventListener('click', () => dialog.close());
   if (dialog) dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  /* ---------- 离线兜底：GitHub Pages 偶发连接失败时用缓存打开 ---------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 })();
