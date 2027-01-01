@@ -63,20 +63,6 @@ button { font: inherit; color: inherit; }
   z-index: 120; transition: width .1s linear;
 }
 
-/* ---------- custom cursor ---------- */
-.cursor-dot, .cursor-ring {
-  position: fixed; left: 0; top: 0; pointer-events: none; z-index: 200;
-  border-radius: 50%; will-change: transform; opacity: 0;
-}
-.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--blue); }
-.cursor-ring {
-  width: 34px; height: 34px; margin: -17px 0 0 -17px;
-  border: 1.5px solid var(--blue);
-  transition: width .25s, height .25s, margin .25s, background .25s, opacity .25s;
-}
-.cursor-ring.grow { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: color-mix(in srgb, var(--blue) 14%, transparent); }
-@media (hover: none) { .cursor-dot, .cursor-ring { display: none; } }
-
 /* ---------- header ---------- */
 .site-head {
   position: fixed; top: 0; left: 0; right: 0; height: 72px; z-index: 100;
