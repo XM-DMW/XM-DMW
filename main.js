@@ -98,28 +98,6 @@
     if (pupils.length) pupils.forEach((p) => p.setAttribute('transform', 'translate(0 0)'));
   });
 
-  /* ---------- 磁吸光标 ---------- */
-  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const dot = document.getElementById('cursorDot');
-  const ring = document.getElementById('cursorRing');
-  if (fine && !reduced && dot && ring) {
-    let rx = pointer.x, ry = pointer.y, tx = rx, ty = ry;
-    window.addEventListener('pointermove', (e) => {
-      dot.style.opacity = '1'; ring.style.opacity = '1';
-      dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-      tx = e.clientX; ty = e.clientY;
-    }, { passive: true });
-    (function loop() {
-      rx += (tx - rx) * 0.2; ry += (ty - ry) * 0.2;
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      requestAnimationFrame(loop);
-    })();
-    document.addEventListener('pointerover', (e) => {
-      const t = e.target;
-      ring.classList.toggle('grow', !!(t && t.closest && t.closest('a, button, .desk, .work, .ad')));
-    });
-  }
-
   /* ---------- 打字机字幕 ---------- */
   const typed = document.getElementById('typed');
   const words = [
