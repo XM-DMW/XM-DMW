@@ -363,12 +363,12 @@
     });
   });
 
-  /* 文件夹卡片：一次连贯的「从口袋抽出 → 越过口袋置顶 → 落回悬停位」。
-     WAAPI 单个动画播完：translate 用 Hermite 采样出的「过冲—回落」曲线（中途不停顿），
-     scale 单独单调到 1.12；卡片底边越过口袋上沿（.folder-front 顶边）时才加 .is-out 置顶。 */
+  /* 文件夹卡片：一次连贯的「从口袋抽出 → 到最高位时置顶 → 落回悬停位」。
+     WAAPI 单个动画播完（600ms，中途不停顿）：translate 的采样曲线在 TP=0.40 处到达最高点，
+     此刻（currentTime 越过 TP*DUR）才加 .is-out 切到最高图层，然后卡片从最高位落回来。
+     最高位之前卡片仍在文件夹正面 / 回形针后面（z 1/2），不会穿模。 */
   if (desk && window.matchMedia('(hover: hover)').matches) {
     const DUR = 600, BACK = 420, TP = 0.40;
-    const lipY = () => { const r = desk.getBoundingClientRect(); return r.top + r.height * 0.42; };
     /* 归一化位移曲线（一次连贯运动，顶部只瞬间折返、不停顿）：
        t∈[0,TP]  从 0 冲到 ratio（pow 1.5 减速，抽出口袋）；
        t∈[TP,1]  从 ratio 落回 1（pow 1.5 从快落到缓停），ratio = |--rise| / 15。 */
@@ -409,7 +409,7 @@
         scaleAnim = lift.animate([{ scale: now.s }, { scale: '1.12' }], { duration: DUR, fill: 'forwards', easing: 'cubic-bezier(.3, .7, .3, 1)' });
         let out = false;
         const tick = () => {
-          if (!out && lift.getBoundingClientRect().bottom <= lipY() + 2) { out = true; sheet.classList.add('is-out'); }
+          if (!out && transAnim && transAnim.currentTime >= TP * DUR) { out = true; sheet.classList.add('is-out'); }
           if (transAnim && transAnim.playState === 'running') raf = requestAnimationFrame(tick); else raf = 0;
         };
         raf = requestAnimationFrame(tick);
