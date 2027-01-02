@@ -219,7 +219,7 @@ button { font: inherit; color: inherit; }
 .art-pill { flex: 1; height: 38%; border-radius: 99px; background: #285bff; opacity: .92; }
 .art-run { flex: 1; height: 100%; border-radius: 12%; background: #ffda37; border: 1px solid #e2c235; }
 
-/* ---------- 两侧小卡片：左=项目票券（点一下直达项目页），右=校园跑路线（整张可点） ---------- */
+/* ---------- 两侧小卡片：左=项目纸（整张可点 → 弹出项目卡片），右=校园跑路线（整张可点） ---------- */
 .sheet.s1, .sheet.s3 { text-decoration: none; }
 .sheet-in.proj-paper, .sheet-in.quest-paper { padding: 7% 8% 6%; gap: 3.4%; justify-content: flex-start; }
 .proj-ticket {
@@ -524,6 +524,37 @@ dialog.collection[open] { animation: pop .35s cubic-bezier(.2, .8, .23, 1); }
 .col-grid img { width: 100%; height: auto; border-radius: 16px; display: block; }
 .col-grid figcaption { margin-top: 8px; text-align: center; font-size: 12px; color: var(--hint); }
 .col-note { margin: 18px 0 0; font-size: 14px; color: var(--hint); }
+
+/* ---------- 我的项目：弹窗里的项目卡片（点一张 → 跳项目页；以后项目多了自动换行） ---------- */
+.proj-deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 6px; }
+.proj-card {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px;
+  min-height: 300px; padding: 22px 22px 18px; border-radius: 26px; border: 1px solid transparent;
+  text-decoration: none; color: #152a5e;
+  transition: translate .27s cubic-bezier(.2, .8, .23, 1), box-shadow .27s ease, rotate .27s ease;
+}
+.proj-card:hover { translate: 0 -8px; box-shadow: 0 28px 46px -26px rgba(23, 36, 74, .55) !important; }
+.proj-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.proj-card.pc-0 { background: linear-gradient(150deg, #f5f9ff, #e5eeff 58%, #d8e6ff); border-color: #cbdcff; color: #152a5e; box-shadow: 0 22px 46px -28px rgba(23, 36, 74, .38); }
+.proj-card.pc-1 { background: linear-gradient(150deg, #fffdf3, #fff4c9 58%, #ffeda9); border-color: #f3e2a2; color: #3a2f0a; box-shadow: 0 22px 46px -28px rgba(74, 58, 10, .32); }
+.proj-card.pc-2 { background: linear-gradient(150deg, #fff9f5, #ffeade 58%, #ffdfcc); border-color: #f8d4c0; color: #5b2410; box-shadow: 0 22px 46px -28px rgba(91, 36, 16, .30); }
+.pc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: .14em; opacity: .72; }
+.pc-no { font-size: 13px; letter-spacing: .06em; }
+.pc-title { margin-top: 20px; font-size: clamp(25px, 2.7vw, 33px); font-weight: 900; letter-spacing: -.02em; line-height: 1.12; }
+.pc-sub { font-size: 13px; font-weight: 700; opacity: .8; letter-spacing: .01em; }
+.pc-desc { margin-top: 4px; font-size: 13px; line-height: 1.72; opacity: .72; }
+.pc-foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800; }
+.pc-foot em {
+  font-style: normal; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  border: 1.6px solid currentColor; font-size: 15px; line-height: 1;
+  transition: translate .27s cubic-bezier(.2, .8, .23, 1), background .27s ease, color .27s ease;
+}
+.proj-card:hover .pc-foot em { translate: 3px -3px; background: #191a1c; color: #fffdf6; border-color: #191a1c; }
+@media (max-width: 520px) {
+  .proj-deck { grid-template-columns: 1fr; gap: 14px; }
+  .proj-card { min-height: 0; padding: 18px 18px 16px; }
+  .pc-title { margin-top: 10px; }
+}
 .col-note a, .col-lead a { color: var(--blue); font-weight: 650; text-decoration: none; }
 dialog .ad { box-shadow: 0 16px 40px -24px rgba(10, 20, 50, .35); }
 
