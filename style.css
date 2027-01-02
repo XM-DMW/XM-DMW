@@ -200,10 +200,14 @@ button { font: inherit; color: inherit; }
   will-change: translate, scale;
 }
 .sheet-float { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; }
+/* 纸卡底部不再挂重复标题的纸舌；保留同高不可见占位，纸面高度与悬停位置不变 */
+.sheet-float::after {
+  content: ""; display: block; flex: none; height: 16%; min-height: 24px; pointer-events: none;
+}
 
 .sheet-in {
   flex: 1 1 auto; min-height: 0; width: 100%; overflow: hidden;
-  border-radius: 22px 22px 0 0; box-shadow: 0 .6% 1.8% rgba(18, 22, 37, .22);
+  border-radius: 22px; box-shadow: 0 .6% 1.8% rgba(18, 22, 37, .22);
   display: flex; flex-direction: column;
   transition: box-shadow .4s ease;
 }
@@ -271,18 +275,7 @@ button { font: inherit; color: inherit; }
 .cover-line { width: 100%; height: 1px; background: rgba(255, 255, 255, .4); }
 .cover .foot { font-size: clamp(6px, .92vw, 9px); letter-spacing: .05em; font-weight: 600; }
 
-.cap {
-  height: 16%; min-height: 24px; flex: none;
-  display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  padding: 0 8%; background: #ffffff; color: #191a1c;
-  border-radius: 0 0 22px 22px; box-shadow: 0 1.4% 2.6% rgba(18, 22, 37, .28);
-  font-weight: 800; font-size: clamp(8px, 1.12vw, 12px); letter-spacing: .02em; white-space: nowrap;
-  transition: box-shadow .4s ease;
-}
 .sheet:hover .sheet-in { box-shadow: 0 18px 46px -12px rgba(10, 25, 60, .55); }
-.sheet:hover .cap { box-shadow: 0 18px 46px -12px rgba(10, 25, 60, .55); }
-.cap i { font-style: normal; font-weight: 600; opacity: .5; font-size: .82em; letter-spacing: .03em; }
-.sheet:hover .cap b { color: #285bff; }
 
 /* hover：文件夹打开 → 三张纸散开 + 微微浮动；某张纸悬停 → 置顶 + 其它虚化 */
 @media (hover: hover) {
@@ -600,7 +593,6 @@ dialog .ad { box-shadow: 0 16px 40px -24px rgba(10, 20, 50, .35); }
     radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1.45px) 0 0 / 9px 9px,
     var(--card);
   border: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
-  border-bottom: 0;
 }
 .sheet.s1 .pp-head {
   display: flex;
