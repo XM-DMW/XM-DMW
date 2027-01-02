@@ -1223,7 +1223,7 @@ function GuanLiBangZhuHTML() {
     <section class="BangZhuKa">
       <h3>演示账号</h3>
       <div class="ZhangHaoHang"><span class="XiaoTouXiang" style="background:${TouXiangYanSe("林小满")}">林</span><div><b>学生 · 林小满</b><small>20260101 / 123456</small></div></div>
-      <div class="ZhangHaoHang"><span class="XiaoTouXiang" style="background:${TouXiangYanSe("汪北阳")}">汪</span><div><b>业务员 · 汪北阳</b><small>yewu01 / 123456</small></div></div>
+      <div class="ZhangHaoHang"><span class="XiaoTouXiang" style="background:${TouXiangYanSe("沈石莫")}">沈</span><div><b>业务员 · 沈石莫</b><small>yewu01 / 123456</small></div></div>
       <div class="ZhangHaoHang"><span class="XiaoTouXiang" style="background:${TouXiangYanSe("系统管理员")}">系</span><div><b>管理员 · 系统管理员</b><small>admin / 123456</small></div></div>
     </section>
     <section class="BangZhuKa">
