@@ -251,11 +251,6 @@ button { font: inherit; color: inherit; }
 .quest-cta { margin-top: auto; padding-top: 3%; display: flex; justify-content: space-between; align-items: center; font-size: clamp(9px, 1.02vw, 11px); font-weight: 800; color: var(--ink); }
 .quest-cta em { font-style: normal; display: inline-grid; place-items: center; width: clamp(18px, 2.4vw, 24px); height: clamp(18px, 2.4vw, 24px); border-radius: 50%; background: var(--ink); color: var(--paper); font-size: .95em; transition: transform .25s ease; }
 .sheet.s3:hover .quest-cta em, .sheet.s3:focus-visible .quest-cta em { transform: translateX(3px); }
-/* 触屏没有 hover：把两侧纸片稍微散开一点，让两张项目票券都露在文件夹外面，可直接点 */
-@media (hover: none) {
-  .desk .sheet.s1 { --x: -100%; --y: 10%; --r: -12deg; }
-  .desk .sheet.s3 { --x: 100%; --y: 11%; --r: 12deg; }
-}
 @media (max-width: 520px) {
   .pm-txt i { display: none; }
   .proj-paper { gap: 1.6%; }
@@ -710,56 +705,73 @@ dialog .ad { box-shadow: 0 16px 40px -24px rgba(10, 20, 50, .35); }
 }
 
 /* ============================================================
-   Hero · 手机端三张小签（一行横排 · 收进文件夹）
-   601px 起保留桌面扇形；这里只改小屏，不影响桌面构图
+   Hero · 手机端：直接使用桌面初始扇形（不另做一排小签）
+   桌面初始坐标 = 三张纸的 --x / --y / --r 默认值；这里只收紧文件夹宽度，
+   让 38% 宽、49% 高的纸片仍完整落在屏幕内，桌面端与 601px 以上不变。
    ============================================================ */
 @media (max-width: 600px) {
   .desk {
     width: min(420px, calc(100vw - 36px));
     margin-top: 16px;
   }
-  .desk .sheet {
-    top: 0;
-    width: 29%;
-    height: 44%;
-    --rise: -18%;
-  }
-  .desk .sheet.s1 {
-    --x: -110%; --y: 0%; --r: -1.5deg;
-    --fx: -110%; --fy: 0%; --fr: -1.5deg;
-    z-index: 1;
-  }
-  .desk .sheet.s2 {
-    --x: 0%; --y: -1.4%; --r: 0deg;
-    --fx: 0%; --fy: -1.4%; --fr: 0deg;
-    z-index: 2;
-  }
-  .desk .sheet.s3 {
-    --x: 110%; --y: 0%; --r: 1.5deg;
-    --fx: 110%; --fy: 0%; --fr: 1.5deg;
-    z-index: 1;
-  }
-  .desk .sheet .cap { display: none; }
-  .desk .sheet .sheet-in {
-    box-shadow: 0 12px 24px -14px rgba(16, 26, 54, .55), 0 2px 5px rgba(16, 26, 54, .12);
-  }
-  .desk .sheet.s1 .sheet-in.proj-paper { padding-bottom: 11%; }
-  .desk .sheet.s2 .sheet-in.cover { padding-bottom: 11%; }
-  .desk .sheet.s3 .sheet-in.quest-paper { padding-bottom: 11%; }
-  .desk .sheet.s1 .sheet-in .row,
-  .desk .sheet.s3 .sheet-in .row { font-size: 7px; letter-spacing: .06em; }
-  .desk .sheet.s1 .proj-art { width: 92%; margin-top: 0; }
-  .desk .sheet.s1 .proj-tags { display: none; }
-  .desk .sheet.s3 .quest-tags { flex-wrap: nowrap; gap: 3px; }
-  .desk .sheet.s3 .quest-tags i { flex: none; white-space: nowrap; font-size: 6.6px; padding: 1px 4px; letter-spacing: 0; }
-  .desk .clip { display: none; }
-  .desk .sticker { top: 46.5%; right: 4%; width: 21%; }
-  .desk .glint { top: 46.5%; right: 26%; }
+  .desk .sheet.s1 .pp-title { font-size: clamp(16px, 3.1vw, 20px); }
+  .desk .sheet.s1 .pp-en { font-size: clamp(6px, 1.25vw, 8px); }
+  .desk .sheet.s2 .cover-xm { font-size: clamp(18px, 5vw, 30px); }
+  .desk .sheet.s2 .cover-sub { font-size: clamp(6px, 1.1vw, 8px); }
+  .desk .sheet.s2 .sheet-in .row { font-size: clamp(7px, 1.45vw, 9px); }
 }
 @media (max-width: 380px) {
-  .desk .sheet.s1 .sheet-in .row { font-size: 6.3px; letter-spacing: .025em; }
+  .desk .sheet.s3 .quest-tags { flex-wrap: nowrap; gap: 2px; }
+  .desk .sheet.s3 .quest-tags i { flex: none; padding: 1px 3px; font-size: 6.6px; letter-spacing: 0; }
 }
-@media (max-width: 340px) {
-  .desk .sheet.s3 .quest-tags { gap: 2px; }
-  .desk .sheet.s3 .quest-tags i { font-size: 6.2px; padding: 1px 3px; }
+
+/* ============================================================
+   今日小签 · 手机 / 平板：三张翻牌一行横排
+   桌面 (>860px) 仍是三张大卡；≤860px 改为三等分小卡，随屏缩放
+   ============================================================ */
+@media (max-width: 860px) {
+  .signs-section .flip-deck {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(8px, 1.6vw, 14px);
+    margin-top: clamp(20px, 4vw, 30px);
+  }
+  .signs-section .flip-card {
+    width: 100%;
+    min-width: 0;
+    perspective: 900px;
+    border-radius: clamp(14px, 2.8vw, 20px);
+  }
+  .signs-section .flip-face {
+    padding: clamp(8px, 2.4vw, 18px) clamp(7px, 2vw, 16px);
+    border-radius: clamp(12px, 2.8vw, 20px);
+  }
+  .signs-section .fc-top {
+    gap: 3px;
+    font-size: clamp(6.5px, 1.55vw, 10.5px);
+    letter-spacing: .1em;
+  }
+  .signs-section .fc-top > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .signs-section .fc-num { flex: none; letter-spacing: .04em; }
+  .signs-section .fc-main { font-size: clamp(24px, 6.4vw, 56px); }
+  .signs-section .fc-main.len3 { font-size: clamp(18px, 5.2vw, 46px); }
+  .signs-section .fc-main.len4 { font-size: clamp(14px, 4.4vw, 36px); }
+  .signs-section .fc-main.len5 { font-size: clamp(12px, 3.4vw, 30px); }
+  .signs-section .fc-sub { font-size: clamp(6px, 1.3vw, 11px); letter-spacing: .08em; white-space: nowrap; }
+  .signs-section .fc-quote-wrap { min-height: 0; }
+  .signs-section .fc-quote { font-size: clamp(8px, 2.1vw, 18px); line-height: 1.48; letter-spacing: 0; }
+  .signs-section .fc-sign { font-size: clamp(6px, 1.2vw, 10px); letter-spacing: .04em; white-space: nowrap; }
+  .signs-section .signs-foot { margin-top: 20px; }
+}
+@media (hover: none) {
+  .signs-section .flip-card:hover { translate: 0 0; }
+}
+@media (max-width: 420px) {
+  .signs-head .sec-sub { font-size: 14px; text-wrap: balance; }
 }
