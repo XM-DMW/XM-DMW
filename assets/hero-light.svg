@@ -103,7 +103,7 @@
       <g filter="url(#sheetShadow)">
         <rect x="-70" y="-91" width="140" height="182" rx="6" fill="url(#gCover)"/>
         <text x="-52" y="-58" font-size="9" font-weight="700" letter-spacing="2.4" fill="#ffffff" opacity=".82">SELECTED</text>
-        <text x="52" y="-58" text-anchor="end" font-size="9" font-weight="700" letter-spacing="1.2" fill="#ffffff" opacity=".82">2026</text>
+        <text x="52" y="-58" text-anchor="end" font-size="9" font-weight="700" letter-spacing="1.2" fill="#ffffff" opacity=".82">2027</text>
         <text x="0" y="22" text-anchor="middle" font-size="50" font-weight="900" letter-spacing="1" fill="#ffffff">XM</text>
         <text x="0" y="46" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="3.4" fill="#ffffff" opacity=".85">PORTFOLIO</text>
         <line x1="-52" y1="62" x2="52" y2="62" stroke="#ffffff" stroke-width="1" opacity=".4"/>
@@ -123,7 +123,7 @@
   <g class="dm" fill="#ffffff">
     <text x="118" y="276" font-size="21" font-weight="850" letter-spacing=".4" fill="#ffffff">Selected Works</text>
     <rect x="118.00" y="288.00" width="5.81" height="16.00" fill="#ffffff" opacity="0.92"/><rect x="126.71" y="288.00" width="2.90" height="16.00" fill="#ffffff" opacity="0.92"/><rect x="138.33" y="288.00" width="2.90" height="16.00" fill="#ffffff" opacity="0.92"/><rect x="147.05" y="288.00" width="2.90" height="16.00" fill="#ffffff" opacity="0.92"/><rect x="152.86" y="288.00" width="5.81" height="16.00" fill="#ffffff" opacity="0.92"/><rect x="167.38" y="288.00" width="2.90" height="16.00" fill="#ffffff" opacity="0.92"/><rect x="173.19" y="288.00" width="5.81" height="16.00" fill="#ffffff" opacity="0.92"/><rect x="181.90" y="288.00" width="8.71" height="16.00" fill="#ffffff" opacity="0.92"/><rect x="193.52" y="288.00" width="5.81" height="16.00" fill="#ffffff" opacity="0.92"/><rect x="202.24" y="288.00" width="2.90" height="16.00" fill="#ffffff" opacity="0.92"/><rect x="213.86" y="288.00" width="5.81" height="16.00" fill="#ffffff" opacity="0.92"/><rect x="222.57" y="288.00" width="5.81" height="16.00" fill="#ffffff" opacity="0.92"/><rect x="231.29" y="288.00" width="2.90" height="16.00" fill="#ffffff" opacity="0.92"/>
-    <text x="118" y="328" font-size="13" font-weight="650" letter-spacing="3" fill="#ffffff" opacity=".88">2026 — 2027</text>
+    <text x="118" y="328" font-size="13" font-weight="650" letter-spacing="3" fill="#ffffff" opacity=".88">2027 — 2028</text>
   </g>
 
   <!-- paperclip -->
@@ -162,5 +162,5 @@
   <rect x="-6" y="0" width="128" height="12" rx="6" fill="#ffda37" opacity=".9"/>
   <text class="pen" font-size="40" fill="#285bff">Hello!</text>
 </g>
-<text class="dm" x="1136" y="744" text-anchor="end" font-size="13" font-weight="600" letter-spacing="2.6" fill="#8a8b8f">XMDMW · 2026</text>
+<text class="dm" x="1136" y="744" text-anchor="end" font-size="13" font-weight="600" letter-spacing="2.6" fill="#8a8b8f">XMDMW · 2027</text>
 </svg>

@@ -318,7 +318,7 @@ def build_hero(p: dict, dark: bool) -> str:
       <g filter="url(#sheetShadow)">
         <rect x="-70" y="-91" width="140" height="182" rx="6" fill="url(#gCover)"/>
         <text x="-52" y="-58" font-size="9" font-weight="700" letter-spacing="2.4" fill="#ffffff" opacity=".82">SELECTED</text>
-        <text x="52" y="-58" text-anchor="end" font-size="9" font-weight="700" letter-spacing="1.2" fill="#ffffff" opacity=".82">2026</text>
+        <text x="52" y="-58" text-anchor="end" font-size="9" font-weight="700" letter-spacing="1.2" fill="#ffffff" opacity=".82">2027</text>
         <text x="0" y="22" text-anchor="middle" font-size="50" font-weight="900" letter-spacing="1" fill="#ffffff">XM</text>
         <text x="0" y="46" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="3.4" fill="#ffffff" opacity=".85">PORTFOLIO</text>
         <line x1="-52" y1="62" x2="52" y2="62" stroke="#ffffff" stroke-width="1" opacity=".4"/>
@@ -338,7 +338,7 @@ def build_hero(p: dict, dark: bool) -> str:
   <g class="dm" fill="#ffffff">
     <text x="118" y="276" font-size="21" font-weight="850" letter-spacing=".4" fill="#ffffff">Selected Works</text>
     {barcode(118, 288, 122, 16, "#ffffff", 0.92)}
-    <text x="118" y="328" font-size="13" font-weight="650" letter-spacing="3" fill="#ffffff" opacity=".88">2026 — 2027</text>
+    <text x="118" y="328" font-size="13" font-weight="650" letter-spacing="3" fill="#ffffff" opacity=".88">2027 — 2028</text>
   </g>
 
   <!-- paperclip -->
@@ -377,7 +377,7 @@ def build_hero(p: dict, dark: bool) -> str:
   <rect x="-6" y="0" width="128" height="12" rx="6" fill="{yellow}" opacity=".9"/>
   <text class="pen" font-size="40" fill="{blue}">Hello!</text>
 </g>
-<text class="dm" x="1136" y="744" text-anchor="end" font-size="13" font-weight="600" letter-spacing="2.6" fill="{p["foot"]}">XMDMW · 2026</text>
+<text class="dm" x="1136" y="744" text-anchor="end" font-size="13" font-weight="600" letter-spacing="2.6" fill="{p["foot"]}">XMDMW · 2027</text>
 </svg>
 '''
 
@@ -820,7 +820,7 @@ def build_body(preview: bool = False) -> str:
 
 {snake_block}
 
-<p align="center"><sub>© 2026 XM-DMW &nbsp;·&nbsp; 小恶魔</sub></p>
+<p align="center"><sub>© 2027 XM-DMW &nbsp;·&nbsp; 小恶魔</sub></p>
 '''
 
 

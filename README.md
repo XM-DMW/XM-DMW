@@ -107,4 +107,4 @@
   </picture>
 </p>
 
-<p align="center"><sub>© 2026 XM-DMW &nbsp;·&nbsp; 小恶魔</sub></p>
+<p align="center"><sub>© 2027 XM-DMW &nbsp;·&nbsp; 小恶魔</sub></p>

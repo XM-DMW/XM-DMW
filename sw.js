@@ -2,7 +2,7 @@
  * GitHub Pages 偶尔连接失败时，已访问过的页面和资源可以从缓存打开。
  * 策略：所有同源 GET 都网络优先、缓存兜底（在线时拿到最新文件，断网时用缓存）。
  */
-const CACHE = 'xm-dmw-site-20270102-v13-projart';
+const CACHE = 'xm-dmw-site-20270102-v14-xingyun';
 const PRECACHE = [
   './',
   './index.html',
@@ -13,6 +13,13 @@ const PRECACHE = [
   './projects/xingyun-file.css',
   './projects/xingyun-file.js',
   './projects/xingyun-core.js',
+  './projects/xingyun-campus/index.html',
+  './projects/xingyun-campus/YangShi.css',
+  './projects/xingyun-campus/JiaoHu.js',
+  './projects/xingyun-campus/static-api.js',
+  './projects/xingyun-campus/ChangJing.html',
+  './projects/xingyun-campus/data.dat',
+  './projects/xingyun-campus/liushui.json',
   './projects/projects.css',
   './projects/projects.js',
   './projects/gameboost.html',
