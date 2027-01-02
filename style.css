@@ -708,3 +708,58 @@ dialog .ad { box-shadow: 0 16px 40px -24px rgba(10, 20, 50, .35); }
   .sheet.s1 .proj-cta em { width: 18px; height: 18px; font-size: 9px; }
   .sheet.s1 .proj-paper .row { font-size: 6.4px; letter-spacing: .08em; }
 }
+
+/* ============================================================
+   Hero · 手机端三张小签（一行横排 · 收进文件夹）
+   601px 起保留桌面扇形；这里只改小屏，不影响桌面构图
+   ============================================================ */
+@media (max-width: 600px) {
+  .desk {
+    width: min(420px, calc(100vw - 36px));
+    margin-top: 16px;
+  }
+  .desk .sheet {
+    top: 0;
+    width: 29%;
+    height: 44%;
+    --rise: -18%;
+  }
+  .desk .sheet.s1 {
+    --x: -110%; --y: 0%; --r: -1.5deg;
+    --fx: -110%; --fy: 0%; --fr: -1.5deg;
+    z-index: 1;
+  }
+  .desk .sheet.s2 {
+    --x: 0%; --y: -1.4%; --r: 0deg;
+    --fx: 0%; --fy: -1.4%; --fr: 0deg;
+    z-index: 2;
+  }
+  .desk .sheet.s3 {
+    --x: 110%; --y: 0%; --r: 1.5deg;
+    --fx: 110%; --fy: 0%; --fr: 1.5deg;
+    z-index: 1;
+  }
+  .desk .sheet .cap { display: none; }
+  .desk .sheet .sheet-in {
+    box-shadow: 0 12px 24px -14px rgba(16, 26, 54, .55), 0 2px 5px rgba(16, 26, 54, .12);
+  }
+  .desk .sheet.s1 .sheet-in.proj-paper { padding-bottom: 11%; }
+  .desk .sheet.s2 .sheet-in.cover { padding-bottom: 11%; }
+  .desk .sheet.s3 .sheet-in.quest-paper { padding-bottom: 11%; }
+  .desk .sheet.s1 .sheet-in .row,
+  .desk .sheet.s3 .sheet-in .row { font-size: 7px; letter-spacing: .06em; }
+  .desk .sheet.s1 .proj-art { width: 92%; margin-top: 0; }
+  .desk .sheet.s1 .proj-tags { display: none; }
+  .desk .sheet.s3 .quest-tags { flex-wrap: nowrap; gap: 3px; }
+  .desk .sheet.s3 .quest-tags i { flex: none; white-space: nowrap; font-size: 6.6px; padding: 1px 4px; letter-spacing: 0; }
+  .desk .clip { display: none; }
+  .desk .sticker { top: 46.5%; right: 4%; width: 21%; }
+  .desk .glint { top: 46.5%; right: 26%; }
+}
+@media (max-width: 380px) {
+  .desk .sheet.s1 .sheet-in .row { font-size: 6.3px; letter-spacing: .025em; }
+}
+@media (max-width: 340px) {
+  .desk .sheet.s3 .quest-tags { gap: 2px; }
+  .desk .sheet.s3 .quest-tags i { font-size: 6.2px; padding: 1px 3px; }
+}
