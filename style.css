@@ -1,3 +1,4 @@
+
 /* ============================================================
    XM-DMW · My Portfolio — 独立主页样式（v2）
    浅色：纸白/墨黑/电光蓝/黄；深色：墨黑/暖白/亮蓝
@@ -574,11 +575,6 @@ dialog .ad { box-shadow: 0 16px 40px -24px rgba(10, 20, 50, .35); }
   .col-panel { padding: 14px 16px 20px; }
   .col-bar { padding: 14px 16px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  html { scroll-behavior: auto; }
-}
-
 /* ============================================================
    Hero · 我的项目纸卡（标题 + 原创插画；对齐校园跑业务纸卡）
    ============================================================ */
