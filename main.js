@@ -6,7 +6,8 @@
   'use strict';
 
   const root = document.documentElement;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 站点默认保留动画：部分笔记本系统会开启“减弱动态效果”，会让首页视差、悬停与演示全部变成静态，这里不再跟随该系统开关。 */
+  const reduced = false;
 
   /* ---------- 字体：从仓库的 fonts-b64.json 动态注册（仓库没有二进制字体文件） ---------- */
   function b64ToBytes(b64) {
