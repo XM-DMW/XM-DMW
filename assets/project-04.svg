@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" role="img" aria-label="心向 · MBTI 分层自测">
+<title>心向 · MBTI 分层自测</title>
+<defs>
+<style>
+  .zf { font-family: 'DM Sans','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif; }
+  .zh { font-family: 'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif; }
+</style>
+<linearGradient id="paperA" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#fffdf7"/><stop offset="1" stop-color="#f5f0ff"/>
+</linearGradient>
+<linearGradient id="cardA" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#ff9d8a"/><stop offset="1" stop-color="#ff7a66"/>
+</linearGradient>
+</defs>
+<rect x="1.5" y="1.5" width="557" height="417" rx="24" fill="url(#paperA)" stroke="#e5dcf0" stroke-width="3"/>
+<rect x="36" y="32" width="128" height="32" rx="16" fill="#efe9ff" stroke="#d1c6ff" stroke-width="1.5"/>
+<text class="zh" x="100" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="#4b3f9a">工具 02 · 大学生小工具</text>
+<g transform="translate(504 48)" fill="#6c63ff"><path d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3 Z"/></g>
+<text class="zh" x="36" y="116" font-size="40" font-weight="900" fill="#1d1a2b">心向 · MBTI 分层自测</text>
+<text class="zf" x="36" y="144" font-size="11" font-weight="700" letter-spacing="3" fill="#77708c">XINXIANG · MBTI SELF-CHECK</text>
+<line x1="36" y1="164" x2="524" y2="164" stroke="#e1d8ee" stroke-width="1.5"/>
+<circle cx="44" cy="198" r="4" fill="#6c63ff"/>
+<text class="zh" x="58" y="204" font-size="18" font-weight="600" fill="#3b3550">10 题快测 + 24 题深入，四维倾向实时看</text>
+<circle cx="44" cy="232" r="4" fill="#ff7a66"/>
+<text class="zh" x="58" y="238" font-size="18" font-weight="600" fill="#3b3550">并列加赛不默认归边 · 16 型原创画像</text>
+<circle cx="44" cy="266" r="4" fill="#2f9d7e"/>
+<text class="zh" x="58" y="272" font-size="18" font-weight="600" fill="#3b3550">本地解读 · 多轮对话 · 可选自己的模型</text>
+<!-- type card peek -->
+<g transform="rotate(4 432 280)">
+  <rect x="372" y="196" width="144" height="150" rx="18" fill="url(#cardA)" stroke="#1f1b16" stroke-width="2.5"/>
+  <text class="zf" x="388" y="222" font-size="9" font-weight="800" letter-spacing="1.6" fill="#3b1d18">SAY HELLO TO</text>
+  <text class="zf" x="386" y="274" font-size="52" font-weight="900" letter-spacing="-2" fill="#1f1b16">ENFP</text>
+  <text class="zh" x="388" y="300" font-size="15" font-weight="800" fill="#1f1b16">灵感连接者</text>
+  <rect x="388" y="316" width="90" height="8" rx="4" fill="#1f1b16" opacity=".85"/>
+  <text class="zh" x="388" y="338" font-size="8.5" font-weight="700" fill="#3b1d18">仅娱乐参考 · 非专业测评</text>
+</g>
+<rect x="36" y="338" width="82" height="34" rx="17" fill="#efe9ff" stroke="#d1c6ff" stroke-width="1.5"/>
+<text class="zh" x="77" y="360" text-anchor="middle" font-size="15" font-weight="650" fill="#4b3f9a">10 题快测</text>
+<rect x="128" y="338" width="82" height="34" rx="17" fill="#ffe6df" stroke="#ffc3b5" stroke-width="1.5"/>
+<text class="zh" x="169" y="360" text-anchor="middle" font-size="15" font-weight="650" fill="#8a3427">24 题深入</text>
+<rect x="220" y="338" width="80" height="34" rx="17" fill="#dff4ec" stroke="#b4e3d1" stroke-width="1.5"/>
+<text class="zh" x="260" y="360" text-anchor="middle" font-size="15" font-weight="650" fill="#1f6b58">16 型画像</text>
+<text class="zh" x="36" y="400" font-size="13" font-weight="600" fill="#77708c">先给轮廓，再自愿深入 · 娱乐参考</text>
+</svg>
