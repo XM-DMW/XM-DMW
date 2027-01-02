@@ -51,7 +51,7 @@
   </div>
 
   <h2 class="detail-h2">交互演示 · 界面模拟</h2>
-  <p class="detail-lead">下面是网页里跑的界面模拟（模拟数据）：点一下，进度条会一步步走、读数会平滑滚动、仪表盘会跟着变化 —— <b>不会真的清理你的电脑</b>。</p>
+  <p class="detail-lead">下面是网页里跑的界面模拟（模拟数据）：会读取你的 CPU 线程数、约略内存和显卡型号，在本机估算演示帧数（不上传）；点一下，进度条会一步步走、读数会平滑滚动、仪表盘会跟着变化 —— <b>不会真的清理你的电脑</b>。</p>
 
   <section class="gb" aria-label="TTTLs 战前优化界面演示">
     <div class="gb-panel" id="gbPanel">
@@ -76,7 +76,19 @@
         <div class="gb-gauge-text">
           <span class="gb-eyebrow">FPS ESTIMATE · 估算非实测</span>
           <b>VALORANT · 竞技低画质</b>
-          <span>按当前分辨率与硬件给出区间<br>清场后读数会平滑爬升，而不是瞬间跳变</span>
+          <span>按本机 CPU / 内存 / 显卡估算<br>清场后读数平滑爬升，不会瞬间跳变</span>
+        </div>
+      </div>
+
+      <div class="gb-detect" aria-label="本机配置与帧数估算">
+        <div class="gb-detect-item">
+          <small>本机配置 · 仅本机读取</small>
+          <b id="gbHardware">正在识别…</b>
+        </div>
+        <div class="gb-detect-item">
+          <small>帧数预测 · 估算非实测</small>
+          <b id="gbPrediction">正在估算…</b>
+          <span id="gbBaseline">配置基准估算 —</span>
         </div>
       </div>
 
@@ -117,12 +129,13 @@
     <div class="gb-side">
       <p class="gb-note">这个工具的目标很简单：<b>开黑之前，别让一堆后台程序跟游戏抢资源。</b> 先扫一眼（预演），确认没问题再一键清场；清场后不会自动开游戏，要进游戏再点「启动游戏」。</p>
       <div class="gb-feats">
+        <div class="gb-feat"><b>本机识别</b><span>在本机读取 CPU 线程、约略内存与显卡型号，用来估算演示帧数，配置不上传</span></div>
         <div class="gb-feat"><b>实时监控</b><span>CPU / 内存 / 显卡 连续刷新，进度条跟着读数一起动</span></div>
-        <div class="gb-feat"><b>FPS 估算</b><span>仪表盘平滑转动，标注「竞技低画质 · 估算非实测」</span></div>
+        <div class="gb-feat"><b>FPS 估算</b><span>按本机配置估算；清场前压低，优化后小幅高于配置基准（非实测）</span></div>
         <div class="gb-feat"><b>一键清场</b><span>结束后台进程、切高性能电源，一步步告诉你做到哪了</span></div>
         <div class="gb-feat"><b>可回退</b><span>原电源方案会被记下来，「还原电源」一键回到优化前</span></div>
       </div>
-      <p class="gb-tip">这里的每个数字都是演示用的模拟值：进度条、读数滚动与仪表盘都只是网页动画。</p>
+      <p class="gb-tip">面板会通过浏览器本身能读到的 CPU 线程数、约略内存与显卡型号估算帧数；部分浏览器会隐藏这些信息，读不到的项会按通用配置补。配置只在本机参与计算、不会上传；进度条、读数滚动与仪表盘都只是网页动画。</p>
     </div>
   </section>
 
