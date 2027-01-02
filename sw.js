@@ -2,7 +2,7 @@
  * GitHub Pages 偶尔连接失败时，已访问过的页面和资源可以从缓存打开。
  * 策略：所有同源 GET 都网络优先、缓存兜底（在线时拿到最新文件，断网时用缓存）。
  */
-const CACHE = 'xm-dmw-site-20270101-v10';
+const CACHE = 'xm-dmw-site-20270102-v11-zongce';
 const PRECACHE = [
   './',
   './index.html',
@@ -17,9 +17,12 @@ const PRECACHE = [
   './projects/projects.js',
   './projects/gameboost.html',
   './projects/campus-run.html',
+  './projects/zongce.html',
+  './zongce/index.html',
   './assets/logo.svg',
   './assets/project-01.svg',
   './assets/project-02.svg',
+  './assets/project-03.svg',
   './assets/ad-campus-run.svg',
   './assets/fonts/fonts-b64.json'
 ];

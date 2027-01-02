@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<title>综测名单高亮 · XM-DMW</title>
+<meta name="description" content="综测名单高亮：上传综测名单 PDF（可批量），自动定位姓名 / 学号并铺透明黄底，拼成首页 + 标记页 + 盖章末页的横向证明截图，可导出已标记 PDF、PNG 和整批 ZIP。纯浏览器本地处理。">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="projects.css">
+<style>
+  .zc-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 26px 0 10px; }
+  .zc-note { color: var(--hint); font-size: 13px; margin: 4px 0 0; }
+  .zc-embed { margin: 26px 0 8px; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--card); box-shadow: var(--shadow); }
+  .zc-embed iframe { display: block; width: 100%; height: 1180px; border: 0; background: #f7f2e6; }
+  .zc-embed-cap { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 16px; font-size: 12.5px; color: var(--hint); border-top: 1px solid var(--line); }
+  .zc-embed-cap a { color: var(--blue); font-weight: 700; text-decoration: none; }
+  @media (max-width: 760px) { .zc-embed iframe { height: 1500px; } }
+</style>
+<script>
+  try {
+    var t = localStorage.getItem('xmd-theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body class="detail-page">
+
+<header class="site-head scrolled">
+  <a class="brand" href="../index.html" title="嘻嘻，XM-DMW在这！XMDMW 是我小学创的第一个游戏名：小魔大魔王的缩写。">
+    <img src="../assets/logo.svg" alt="" class="brand-badge" width="36" height="36">
+    <span>XM-DMW</span>
+  </a>
+  <nav class="site-nav" aria-label="页面导航">
+    <a href="../index.html#works">← 我的项目</a>
+    <a href="../index.html#signs">今日小签</a>
+    <a href="../index.html#business">校园跑业务</a>
+  </nav>
+  <div class="head-actions">
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色">
+      <span class="ico-sun" aria-hidden="true">☀</span><span class="ico-moon" aria-hidden="true">☾</span>
+    </button>
+    <a class="gh-pill" href="../index.html">← 主页</a>
+  </div>
+</header>
+
+<main class="detail-main">
+  <p class="sec-kicker">TOOL 01 · 大学生小工具</p>
+  <h1 class="detail-title">综测名单高亮</h1>
+  <p class="detail-sub">上传综测名单 PDF（可一次多份），粘贴要找的姓名或学号，自动定位并铺上透明黄底，再拼成「首页 + 姓名/学号页 + 盖章末页」横向截图；可下载已标记 PDF、证明截图，整批一键打包 ZIP。</p>
+  <div class="badges">
+    <span class="badge blue">v6 · 批量版</span><span class="badge">纯本地处理</span><span class="badge">扫描件 OCR</span><span class="badge">PDF / PNG / ZIP</span>
+  </div>
+
+  <p class="zc-cta">
+    <a class="btn primary" href="../zongce/index.html" target="_blank" rel="noopener">打开在线工具 ↗</a>
+    <a class="btn" href="#try">在页面里直接用</a>
+  </p>
+  <p class="zc-note">打开即用，不用安装、不用登录。PDF 只在你的浏览器里处理，不会上传到任何服务器。</p>
+
+  <h2 class="detail-h2" id="try">直接在页面里用</h2>
+  <div class="zc-embed">
+    <iframe src="../zongce/index.html" title="综测名单高亮 · 在线工具" loading="lazy"></iframe>
+    <div class="zc-embed-cap">
+      <span>单文件网页版 · 所有处理都在本地浏览器完成</span>
+      <a href="../zongce/index.html" target="_blank" rel="noopener">新窗口打开全屏版 ↗</a>
+    </div>
+  </div>
+
+  <h2 class="detail-h2">v6 能做什么</h2>
+  <div class="detail-grid">
+    <article class="detail-card">
+      <h3><span class="num">01</span>批量上传</h3>
+      <p>一次选多份 PDF，或者把整个文件夹拖进来；一份关键词列表，所有 PDF 共用。队列里可以随时移除、继续添加。</p>
+    </article>
+    <article class="detail-card">
+      <h3><span class="num">02</span>自动定位 + 黄底标记</h3>
+      <p>文字版直接读文字层定位；学号不会命中更长数字的一部分，「王伟」也不会误标到「王伟明」。命中的位置铺上半透明深黄底，不挡字。</p>
+    </article>
+    <article class="detail-card">
+      <h3><span class="num">03</span>扫描件自动 OCR</h3>
+      <p>没有文字层的扫描页自动走 Tesseract 中文 OCR（先去表格线、二值化再识别）；识别结果按 PDF 内容哈希缓存，同一份文件换关键词再查秒出。</p>
+    </article>
+    <article class="detail-card">
+      <h3><span class="num">04</span>证明截图</h3>
+      <p>自动拼成横向长图：左 = 综测首页，中 = 姓名 / 学号标记页；标记页没有红色盖章时自动补拼最后一页。首页就是标记页 / 标记页就是末页时自动去重。</p>
+    </article>
+    <article class="detail-card">
+      <h3><span class="num">05</span>一键打包 ZIP</h3>
+      <p>每份结果都能单独下载已标记 PDF、证明截图；整批处理完点一下「全部打包下载 ZIP」，一次拿到所有 PDF 与 PNG。</p>
+    </article>
+    <article class="detail-card">
+      <h3><span class="num">06</span>更快一点</h3>
+      <p>多页文字层并发读取；OCR 线程池按 CPU 核数自适应（最多 8 线程），多份 PDF 共用同一个线程池、两份同时处理；打开页面就开始预热识别引擎。</p>
+    </article>
+  </div>
+
+  <h2 class="detail-h2">怎么用</h2>
+  <div class="detail-grid">
+    <article class="detail-card">
+      <h3><span class="num">1</span>选 PDF</h3>
+      <p>点上传区多选 PDF，或拖文件 / 文件夹进去。</p>
+    </article>
+    <article class="detail-card">
+      <h3><span class="num">2</span>粘贴姓名 / 学号</h3>
+      <p>每行一个，也可以用逗号、空格隔开；所有 PDF 共用这份关键词。</p>
+    </article>
+    <article class="detail-card">
+      <h3><span class="num">3</span>开始标记</h3>
+      <p>点「开始标记（N 份）」，列表里能看到每份的进度、命中数和 OCR 页数。</p>
+    </article>
+    <article class="detail-card">
+      <h3><span class="num">4</span>下载</h3>
+      <p>点列表里的文件名看详情与合成截图；单份点 PDF / PNG，整批点「全部打包下载 ZIP」。</p>
+    </article>
+  </div>
+
+  <h2 class="detail-h2">常见问题</h2>
+  <div class="faq">
+    <details open>
+      <summary>PDF 会上传到你的服务器吗？</summary>
+      <p>不会。解析、OCR、标记、拼图全部在浏览器本地完成；只有首次使用扫描件 OCR 时，需要联网从 CDN 加载识别引擎和中文模型（约 2 MB，之后走浏览器缓存）。</p>
+    </details>
+    <details>
+      <summary>为什么第一次 OCR 慢一点？</summary>
+      <p>首次要下载中文识别模型并初始化识别线程。页面打开后会预热 2 个线程，选文件后最多预热到 4 个；之后同一份 PDF 的逐页识别结果会被缓存，换关键词再查基本秒出。</p>
+    </details>
+    <details>
+      <summary>「整词匹配」是什么？</summary>
+      <p>开启时，学号不会命中更长数字的一部分，汉字姓名不会命中更长的名字（如「王伟」不会标到「王伟明」）。名字没标到时可以关掉再试。</p>
+    </details>
+    <details>
+      <summary>扫描件识别出来有个别错字怎么办？</summary>
+      <p>OCR 没找到完全一致的关键词时，会按常见错字做「疑似」匹配并用黄底标出，结果里会标「疑似」，请对照原件核对；也可以换更清晰的扫描件再试。</p>
+    </details>
+    <details>
+      <summary>Windows 桌面版在哪？</summary>
+      <p>v5 的 Windows 桌面离线版（.exe）是可选的离线壳，v6 的改动先落在网页版与本站项目页；桌面壳不包含在这份网页源码里。</p>
+    </details>
+  </div>
+
+  <p class="detail-foot">
+    <a class="btn primary" href="../zongce/index.html" target="_blank" rel="noopener">打开在线工具 ↗</a>
+    <a class="btn" href="../index.html#works">← 返回我的项目</a>
+  </p>
+</main>
+
+<script src="projects.js" defer></script>
+</body>
+</html>
