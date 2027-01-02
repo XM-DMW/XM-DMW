@@ -64,9 +64,11 @@
     const gbSteps = gbEl('gbSteps');
     const gbButtons = ['gbClear', 'gbDry', 'gbLaunch', 'gbRestore'].map(gbEl).filter(Boolean);
     const reducedGb = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const GB_INITIAL = { cpu: 52, mem: 76, gpu: 4, fps: 417 };
+    const GB_OPTIMIZED = { cpu: 3, mem: 27, gpu: 0, fps: 518 };
     const gb = {
-      cpu: 4, mem: 35, gpu: 2, fps: 417, progress: 0, busy: false,
-      before: { cpu: 4, mem: 35, gpu: 2 }
+      ...GB_INITIAL, progress: 0, busy: false,
+      before: { cpu: GB_INITIAL.cpu, mem: GB_INITIAL.mem, gpu: GB_INITIAL.gpu }
     };
 
     const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -159,9 +161,14 @@
       setChip('扫描中', 'work'); resetSteps(); setStep('scan', 'on');
       setStatus('正在扫描后台进程……（只读，不会结束任何进程）');
       showProgress('正在扫描后台进程… 0/51');
-      const fpsTarget = 417 + (Math.random() < 0.5 ? -1 : 1) * (2 + Math.floor(Math.random() * 3));
+      const drift = (Math.random() - 0.5) * 2;
+      const fpsTarget = gb.fps + (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random() * 3));
       await Promise.all([
-        animateMeters({ cpu: 3, mem: 35, gpu: 2, fps: fpsTarget }, 1200),
+        animateMeters({
+          cpu: Math.max(0, Math.min(100, gb.cpu + drift)),
+          mem: Math.max(0, Math.min(100, gb.mem - drift * 0.6)),
+          gpu: gb.gpu, fps: fpsTarget
+        }, 1200),
         progressTo(100, 1300, (p) => '正在扫描后台进程… ' + Math.round(p / 100 * 51) + '/51')
       ]);
       setStep('scan', 'done'); setChip('已预演', 'done');
@@ -172,20 +179,27 @@
     /* 一键清场：三步进度 → 读数平滑降到优化后的值 */
     async function gbClearRun() {
       if (gb.busy) return;
+      if (gb.cpu <= GB_OPTIMIZED.cpu + 1.5 && gb.mem <= GB_OPTIMIZED.mem + 1.5 &&
+          gb.gpu <= GB_OPTIMIZED.gpu + 0.5 && gb.fps >= GB_OPTIMIZED.fps - 3) {
+        setStatus('当前已是演示最佳状态（模拟数据）· 无需重复清场。');
+        return;
+      }
       lock(true);
       setChip('清场中', 'work'); resetSteps(); setStep('scan', 'done'); setStep('kill', 'on');
       setStatus('正在整理后台进程……');
       showProgress('准备清场… 0%');
+      const from = { cpu: gb.cpu, mem: gb.mem, gpu: gb.gpu };
       await progressTo(40, 700, (p) => '正在结束后台进程… ' + Math.round(p / 40 * 51) + '/51');
       setStep('kill', 'done'); setStep('power', 'on');
       setStatus('正在切换到高性能电源计划……');
       await progressTo(72, 600, () => '正在切换到高性能电源计划…');
       await progressTo(100, 420, () => '收尾：记录可回退的电源方案…');
       setStep('power', 'done');
-      gb.before = { cpu: gb.cpu, mem: gb.mem, gpu: gb.gpu };
-      await animateMeters({ cpu: 2, mem: 31, gpu: 0, fps: 425 }, 850);
+      gb.before = { cpu: from.cpu, mem: from.mem, gpu: from.gpu };
+      await animateMeters(GB_OPTIMIZED, 850);
       setChip('已优化', 'done');
-      setStatus('清场完成 · 关闭 2 项 · 可用 10.93 → 10.94 GB · 已切到高性能电源（演示）。');
+      setStatus('清场完成 · 结束 51 项 · CPU ' + Math.round(from.cpu) + '% → ' + GB_OPTIMIZED.cpu +
+        '% · 内存 ' + Math.round(from.mem) + '% → ' + GB_OPTIMIZED.mem + '% · 已切到高性能电源（演示）。');
       lock(false);
     }
 
@@ -214,8 +228,8 @@
       showProgress('正在还原电源方案… 0%');
       await progressTo(100, 600, () => '正在还原优化前的电源方案…');
       setStep('power', 'done');
-      await animateMeters({ cpu: 4, mem: 35, gpu: 2, fps: 417 }, 750);
-      gb.before = { cpu: 4, mem: 35, gpu: 2 };
+      await animateMeters(GB_INITIAL, 750);
+      gb.before = { cpu: GB_INITIAL.cpu, mem: GB_INITIAL.mem, gpu: GB_INITIAL.gpu };
       setChip('已还原', 'done');
       paintMeters();
       setStatus('已还原到优化前的电源方案（演示）。');
