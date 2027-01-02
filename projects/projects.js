@@ -64,7 +64,8 @@
     const gbSteps = gbEl('gbSteps');
     const gbHardware = gbEl('gbHardware'), gbPrediction = gbEl('gbPrediction'), gbBaseline = gbEl('gbBaseline');
     const gbButtons = ['gbClear', 'gbDry', 'gbLaunch', 'gbRestore'].map(gbEl).filter(Boolean);
-    const reducedGb = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* 演示动画（进度条 / 读数补间）是内容本身，默认保留；否则系统“减弱动态效果”会把交互演示变成静态跳变。 */
+    const reducedGb = false;
 
     /* 本机配置识别与估算：只在浏览器本地计算，不上传任何配置信息 */
     function gbGpuProfile(renderer, vendor) {
@@ -73,7 +74,7 @@
       const laptop = /laptop|mobile|max-q|max q|notebook/.test(s);
       const lap = laptop ? 0.88 : 1;
       if (!raw) return { label: '显卡信息未公开', base: 120, known: false };
-      if (/swiftshader|llvmpipe|softpipe|software|basic render|microsoft basic/.test(s)) return { label: '软件渲染', base: 45, known: true };
+      if (/swiftshader|llvmpipe|softpipe|software|basic render|microsoft basic/.test(s)) return { label: '软件渲染（硬件加速未开启）', base: 45, known: true };
       let m = s.match(/apple\s*m(\d)\s*(max|pro|ultra)?/i);
       if (m) {
         const gen = Number(m[1]), tier = (m[2] || '').toLowerCase();
